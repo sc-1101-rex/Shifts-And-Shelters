@@ -21,30 +21,30 @@ public final class SeasonMath
     public static double computeLat(double z, double offsetZ, double waveLength)
     {
         // angle is in rads
-        double angle = (2 * Math.PI * (z - offsetZ)) / waveLength;
-        return Math.cos(angle);
+        double angle = (2D * Math.PI * (z - offsetZ)) / waveLength;
+        return -Math.sin(angle);
     }
 
     public static double computeBaseTemperatureAtLat(double lat)
     {
-        return 1.0 - 2.0 * Math.abs(lat);
+        return 1D - 2D * Math.abs(lat);
     }
 
     public static double computeBaseHumidityAtLat(double lat)
     {
-        return -Math.cos(2.0 * Math.PI * lat);
+        return -Math.cos(2D * Math.PI * lat);
     }
 
     public static double computeSeasonPhaseTemperature(double baseTemperature, double lat, double yearProgress)
     {
-        double seasonalTemperatureProgression = Math.sin(2 * Math.PI * (yearProgress - SEASON_PHASE_LENGTH));
+        double seasonalTemperatureProgression = Math.sin(2D * Math.PI * (yearProgress - SEASON_PHASE_LENGTH));
         double swingAmplitude = EQUATORAL_SWING_INTERVAL + POLAR_SWING_SCALAR * Math.abs(lat);
-        return Math.clamp(baseTemperature + seasonalTemperatureProgression * swingAmplitude, -1.0D, 1.0D);
+        return Math.clamp(baseTemperature + seasonalTemperatureProgression * swingAmplitude, -1D, 1D);
     }
 
     public static double computeSeasonPhaseHumidity(double baseHumidity, double yearProgress)
     {
-        double seasonalHumidityProgression = Math.cos(2 * Math.PI * (yearProgress - SEASON_PHASE_LENGTH));
-        return Math.clamp(baseHumidity + seasonalHumidityProgression * HUMIDITY_SWING_SCALAR, -1.0D, 1.0D);
+        double seasonalHumidityProgression = Math.cos(2D * Math.PI * (yearProgress - SEASON_PHASE_LENGTH));
+        return Math.clamp(baseHumidity + seasonalHumidityProgression * HUMIDITY_SWING_SCALAR, -1D, 1D);
     }
 }
