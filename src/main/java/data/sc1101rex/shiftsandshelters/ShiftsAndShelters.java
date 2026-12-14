@@ -1,5 +1,6 @@
 package data.sc1101rex.shiftsandshelters;
 
+import data.sc1101rex.shiftsandshelters.util.ModRegistries;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -15,7 +16,7 @@ public class ShiftsAndShelters implements ModInitializer
 	@Override
 	public void onInitialize()
 	{
-
+		ModRegistries.registerModUtils();
 	}
 
 	public static Identifier id(String path)
