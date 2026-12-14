@@ -3,10 +3,13 @@ package data.sc1101rex.shiftsandshelters.math;
 public final class SeasonMath
 {
     private static final double DEFAULT_WAVE_LENGTH = 20000D;
+    private static final double BASE_AMPLITUDE_CAP = 0.85D;
     private static final double SEASON_PHASE_LENGTH = 0.125D;
     private static final double EQUATORAL_SWING_INTERVAL = 0.1D;
     private static final double POLAR_SWING_SCALAR = 0.55D;
     private static final double HUMIDITY_SWING_SCALAR = 0.25D;
+
+    private static final int TICKS_IN_ONE_YEAR = 2688000;
 
     private SeasonMath()
     {
@@ -27,24 +30,31 @@ public final class SeasonMath
 
     public static double computeBaseTemperatureAtLat(double lat)
     {
-        return 1D - 2D * Math.abs(lat);
+        return BASE_AMPLITUDE_CAP * Math.cos(Math.PI * lat);
     }
 
     public static double computeBaseHumidityAtLat(double lat)
     {
-        return -Math.cos(2D * Math.PI * lat);
+        return BASE_AMPLITUDE_CAP * -Math.cos(2D * Math.PI * lat);
     }
 
-    public static double computeSeasonPhaseTemperature(double baseTemperature, double lat, double yearProgress)
+    public static double computeSeasonPhaseTemperature(double baseTemperature, double lat)
     {
-        double seasonalTemperatureProgression = Math.sin(2D * Math.PI * (yearProgress - SEASON_PHASE_LENGTH));
+        double seasonalTemperatureProgression = Math.sin(2D * Math.PI
+                * (WorldSeasonClock.getCurrentYearProgress() - SEASON_PHASE_LENGTH));
         double swingAmplitude = EQUATORAL_SWING_INTERVAL + POLAR_SWING_SCALAR * Math.abs(lat);
         return Math.clamp(baseTemperature + seasonalTemperatureProgression * swingAmplitude, -1D, 1D);
     }
 
-    public static double computeSeasonPhaseHumidity(double baseHumidity, double yearProgress)
+    public static double computeSeasonPhaseHumidity(double baseHumidity)
     {
-        double seasonalHumidityProgression = Math.cos(2D * Math.PI * (yearProgress - SEASON_PHASE_LENGTH));
+        double seasonalHumidityProgression = Math.cos(2D * Math.PI
+                * (WorldSeasonClock.getCurrentYearProgress() - SEASON_PHASE_LENGTH));
         return Math.clamp(baseHumidity + seasonalHumidityProgression * HUMIDITY_SWING_SCALAR, -1D, 1D);
+    }
+
+    public static double normalizeTicksToYear(int ticks)
+    {
+        return (double) ticks / TICKS_IN_ONE_YEAR;
     }
 }

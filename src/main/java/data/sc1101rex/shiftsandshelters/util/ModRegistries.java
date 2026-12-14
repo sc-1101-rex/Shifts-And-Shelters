@@ -1,6 +1,7 @@
 package data.sc1101rex.shiftsandshelters.util;
 
 import data.sc1101rex.shiftsandshelters.command.debug.GetDebugCommand;
+import data.sc1101rex.shiftsandshelters.command.debug.SetDebugCommand;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 
 public class ModRegistries
@@ -13,5 +14,6 @@ public class ModRegistries
     private static void registerCommands()
     {
         CommandRegistrationCallback.EVENT.register(GetDebugCommand::register);
+        CommandRegistrationCallback.EVENT.register(SetDebugCommand::register);
     }
 }
