@@ -53,7 +53,7 @@ public final class SeasonMath
         return Math.clamp(baseHumidity + seasonalHumidityProgression * HUMIDITY_SWING_SCALAR, -1D, 1D);
     }
 
-    public static double normalizeTicksToYear(int ticks)
+    public static double normalizeTicksToYear(long ticks)
     {
         return (double) ticks / TICKS_IN_ONE_YEAR;
     }
