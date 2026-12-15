@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
-	"id": "shifts-and-shelters",
-	"version": "v0.1.0",
+	"id": "shiftsandshelters",
+	"version": "0.1.0",
 	"name": "Shifts & Shelters: Immersive Seasons",
 	"description": "This mod is an imagination of an official Game Drop / Update on the season and weather system.",
 	"authors": [
@@ -12,7 +12,7 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/shifts-and-shelters/icon.png",
+	"icon": "assets/shiftsandshelters/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
@@ -26,7 +26,7 @@
 		]
 	},
 	"mixins": [
-		"shifts-and-shelters.mixins.json"
+		"shiftsandshelters.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

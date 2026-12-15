@@ -2,7 +2,18 @@ package data.sc1101rex.shiftsandshelters.math;
 
 public enum SeasonPhaseEnum
 {
-    EARLY,
-    MID,
-    LATE
+    EARLY("Early"),
+    LATE("Late");
+
+    private final String name;
+
+    SeasonPhaseEnum(String name)
+    {
+        this.name = name;
+    }
+
+    public String getName()
+    {
+        return this.name;
+    }
 }

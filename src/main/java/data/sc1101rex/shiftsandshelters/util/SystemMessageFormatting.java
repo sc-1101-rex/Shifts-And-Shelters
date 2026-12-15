@@ -2,6 +2,7 @@ package data.sc1101rex.shiftsandshelters.util;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 public final class SystemMessageFormatting
 {
@@ -12,8 +13,41 @@ public final class SystemMessageFormatting
 
     public static Component debugMsg(String context, String msg)
     {
-        return Component.literal("[Season Debug] ").withStyle(ChatFormatting.AQUA)
-                .append(Component.literal(context + ": ").withStyle(ChatFormatting.GREEN)
-                .append(Component.literal(msg).withStyle(ChatFormatting.WHITE)));
+        return conjoin(
+                buildLiteralComponent("[Season Debug] ", ChatFormatting.AQUA),
+                buildLiteralComponent(context + ": ", ChatFormatting.GREEN),
+                buildLiteralComponent(msg, ChatFormatting.WHITE));
+    }
+
+    public static Component prettyMsg(String context, String msg)
+    {
+        return conjoin(
+                buildLiteralComponent("[Shifts and Shelters] ",
+                        ChatFormatting.GOLD,
+                        ChatFormatting.BOLD),
+                buildLiteralComponent(context + ": "),
+                buildLiteralComponent(msg,
+                        ChatFormatting.GRAY,
+                        ChatFormatting.ITALIC));
+    }
+
+    public static Component conjoin(Component... toConjoin)
+    {
+        MutableComponent toReturn = Component.empty();
+        for (Component component : toConjoin)
+        {
+            toReturn.append(component);
+        }
+        return toReturn;
+    }
+
+    public static Component buildLiteralComponent(String literal, ChatFormatting... styles)
+    {
+        return Component.literal(literal).withStyle(styles);
+    }
+
+    public static Component buildTranslatableComponent(String key, ChatFormatting... styles)
+    {
+        return Component.translatable(key).withStyle(styles);
     }
 }

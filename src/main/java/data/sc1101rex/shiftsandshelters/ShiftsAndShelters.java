@@ -10,7 +10,7 @@ import org.slf4j.LoggerFactory;
 
 public class ShiftsAndShelters implements ModInitializer
 {
-	public static final String MOD_ID = "shifts-and-shelters";
+	public static final String MOD_ID = "shiftsandshelters";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override

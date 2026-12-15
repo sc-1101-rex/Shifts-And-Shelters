@@ -2,8 +2,20 @@ package data.sc1101rex.shiftsandshelters.math;
 
 public enum SeasonEnum
 {
-    SPRING,
-    SUMMER,
-    FALL,
-    WINTER
+    SPRING("Spring"),
+    SUMMER("Summer"),
+    FALL("Fall"),
+    WINTER("Winter");
+
+    private final String name;
+
+    SeasonEnum(String name)
+    {
+        this.name = name;
+    }
+
+    public String getName()
+    {
+        return this.name;
+    }
 }
