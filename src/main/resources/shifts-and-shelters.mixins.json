@@ -3,7 +3,7 @@
 	"package": "data.sc1101rex.shiftsandshelters.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+		"clock.ServerClockManagerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
