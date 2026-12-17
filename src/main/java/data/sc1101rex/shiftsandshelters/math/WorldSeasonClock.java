@@ -1,8 +1,12 @@
 package data.sc1101rex.shiftsandshelters.math;
 
+import data.sc1101rex.shiftsandshelters.data.SeasonSavedData;
+import net.minecraft.server.MinecraftServer;
+
 public class WorldSeasonClock
 {
     private static double currentYearProgress = 0D;
+    private static SeasonSavedData activeSavedData;
 
     public static double getCurrentYearProgress()
     {
@@ -13,6 +17,18 @@ public class WorldSeasonClock
     {
         currentYearProgress += toMove;
         wrapYearProgress();
+
+        if (activeSavedData != null)
+        {
+            activeSavedData.setCurrentYearProgress(currentYearProgress);
+            activeSavedData.setDirty();
+        }
+    }
+
+    public static void loadFromServer(MinecraftServer server)
+    {
+        activeSavedData = server.getDataStorage().computeIfAbsent(SeasonSavedData.TYPE);
+        currentYearProgress = activeSavedData.getCurrentYearProgress();
     }
 
     private static void wrapYearProgress()
