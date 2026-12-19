@@ -47,7 +47,7 @@ public class GetDebugCommand
 
         player.sendSystemMessage(SystemMessageFormatting.debugMsg(
                 "Temperature",
-                String.format("%.3f", temperature)));
+                String.format("%.3f", SeasonMath.convertToCelsius(temperature))));
         return 1;
     }
 
@@ -63,7 +63,7 @@ public class GetDebugCommand
 
         player.sendSystemMessage(SystemMessageFormatting.debugMsg(
                 "Humidity",
-                String.format("%.3f", humidity)));
+                String.format("%.3f", SeasonMath.convertToHumidityPercent(humidity))));
         return 1;
     }
 
