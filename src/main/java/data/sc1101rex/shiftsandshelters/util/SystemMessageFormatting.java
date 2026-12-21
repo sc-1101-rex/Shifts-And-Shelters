@@ -1,5 +1,8 @@
 package data.sc1101rex.shiftsandshelters.util;
 
+import data.sc1101rex.shiftsandshelters.math.SeasonEnum;
+import data.sc1101rex.shiftsandshelters.math.SeasonMath;
+import data.sc1101rex.shiftsandshelters.math.SeasonPhaseEnum;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -29,6 +32,36 @@ public final class SystemMessageFormatting
                 buildLiteralComponent(msg,
                         ChatFormatting.GRAY,
                         ChatFormatting.ITALIC));
+    }
+
+    public static Component seasonInfoOverlay(double temperature,
+                                              double humidity,
+                                              SeasonPhaseEnum currentSeasonPhase,
+                                              SeasonEnum currentSeason)
+    {
+        return SystemMessageFormatting.conjoin(
+                SystemMessageFormatting.buildLiteralComponent("Temperature: ",
+                        ChatFormatting.GOLD,
+                        ChatFormatting.BOLD),
+                SystemMessageFormatting.buildLiteralComponent(
+                        String.format("%.1f", SeasonMath.convertToCelsius(temperature)),
+                        ChatFormatting.GRAY,
+                        ChatFormatting.ITALIC),
+                SystemMessageFormatting.buildLiteralComponent(" °C | Humidity: ",
+                        ChatFormatting.GOLD,
+                        ChatFormatting.BOLD),
+                SystemMessageFormatting.buildLiteralComponent(
+                        String.format("%.1f", SeasonMath.convertToHumidityPercent(humidity)),
+                        ChatFormatting.GRAY,
+                        ChatFormatting.ITALIC),
+                SystemMessageFormatting.buildLiteralComponent(" % | Season: ",
+                        ChatFormatting.GOLD,
+                        ChatFormatting.BOLD),
+                SystemMessageFormatting.buildLiteralComponent(
+                        currentSeasonPhase.getName() + " " + currentSeason.getName(),
+                        ChatFormatting.GRAY,
+                        ChatFormatting.ITALIC)
+        );
     }
 
     public static Component conjoin(Component... toConjoin)

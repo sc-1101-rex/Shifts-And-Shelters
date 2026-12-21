@@ -36,34 +36,21 @@ public class GetDebugCommand
 
     private static int getTemperature(final ServerPlayer player)
     {
-        double playerZ = player.getZ();
-        double playerLat = SeasonMath.computeLat(playerZ, 0D);
-        double baseTemperature = SeasonMath.computeBaseTemperatureAtLat(playerLat);
-
-        // Update yearProgress such that it takes in the current phase after season shifts are added.
-        double temperature = SeasonMath.computeSeasonPhaseTemperature(
-                baseTemperature,
-                playerLat);
+        double temperature = SeasonMath.computeTemperatureAtPlayer(player);
 
         player.sendSystemMessage(SystemMessageFormatting.debugMsg(
                 "Temperature",
-                String.format("%.3f", temperature)));
+                String.format("%.3f", SeasonMath.convertToCelsius(temperature))));
         return 1;
     }
 
     private static int getHumidity(final ServerPlayer player)
     {
-        double playerZ = player.getZ();
-        double playerLat = SeasonMath.computeLat(playerZ, 0D);
-        double baseHumidity = SeasonMath.computeBaseHumidityAtLat(playerLat);
-
-        // Update yearProgress such that it takes in the current phase after season shifts are added.
-        double humidity = SeasonMath.computeSeasonPhaseHumidity(
-                baseHumidity);
+        double humidity = SeasonMath.computeHumidityAtPlayer(player);
 
         player.sendSystemMessage(SystemMessageFormatting.debugMsg(
                 "Humidity",
-                String.format("%.3f", humidity)));
+                String.format("%.3f", SeasonMath.convertToHumidityPercent(humidity))));
         return 1;
     }
 

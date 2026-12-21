@@ -6,6 +6,8 @@ import data.sc1101rex.shiftsandshelters.command.debug.SetDebugCommand;
 import data.sc1101rex.shiftsandshelters.math.WorldSeasonClock;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 
 public class ModRegistries
 {
@@ -13,6 +15,7 @@ public class ModRegistries
     {
         registerCommands();
         registerSeasonClock();
+        registerSeasonInfoDisplay();
     }
 
     private static void registerCommands()
@@ -26,5 +29,12 @@ public class ModRegistries
     private static void registerSeasonClock()
     {
         ServerLifecycleEvents.SERVER_STARTED.register(WorldSeasonClock::loadFromServer);
+    }
+
+    private static void registerSeasonInfoDisplay()
+    {
+        ServerTickEvents.END_SERVER_TICK.register(SeasonInfoDisplay::displaySeasonInfo);
+        ServerPlayConnectionEvents.DISCONNECT.register(((listener, server) ->
+                SeasonInfoDisplay.removeByUUID(listener.player.getUUID())));
     }
 }
