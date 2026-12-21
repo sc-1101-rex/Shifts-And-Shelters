@@ -1,4 +1,4 @@
-package data.sc1101rex.shiftsandshelters.math;
+package data.sc1101rex.shiftsandshelters.math.season;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;

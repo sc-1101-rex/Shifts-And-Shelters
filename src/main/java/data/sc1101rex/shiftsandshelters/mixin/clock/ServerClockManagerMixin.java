@@ -1,7 +1,7 @@
 package data.sc1101rex.shiftsandshelters.mixin.clock;
 
-import data.sc1101rex.shiftsandshelters.math.SeasonMath;
-import data.sc1101rex.shiftsandshelters.math.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
+import data.sc1101rex.shiftsandshelters.math.season.WorldSeasonClock;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;

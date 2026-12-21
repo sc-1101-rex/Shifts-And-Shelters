@@ -1,8 +1,8 @@
 package data.sc1101rex.shiftsandshelters.command.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
-import data.sc1101rex.shiftsandshelters.math.SeasonMath;
-import data.sc1101rex.shiftsandshelters.math.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
+import data.sc1101rex.shiftsandshelters.math.season.WorldSeasonClock;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;

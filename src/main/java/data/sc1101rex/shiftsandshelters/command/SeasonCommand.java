@@ -1,16 +1,15 @@
 package data.sc1101rex.shiftsandshelters.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import data.sc1101rex.shiftsandshelters.math.SeasonEnum;
-import data.sc1101rex.shiftsandshelters.math.SeasonMath;
-import data.sc1101rex.shiftsandshelters.math.SeasonPhaseEnum;
-import data.sc1101rex.shiftsandshelters.math.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonEnum;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonPhaseEnum;
+import data.sc1101rex.shiftsandshelters.math.season.WorldSeasonClock;
 import data.sc1101rex.shiftsandshelters.util.SeasonInfoDisplay;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;

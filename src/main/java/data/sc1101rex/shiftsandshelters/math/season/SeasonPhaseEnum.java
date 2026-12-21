@@ -1,4 +1,4 @@
-package data.sc1101rex.shiftsandshelters.math;
+package data.sc1101rex.shiftsandshelters.math.season;
 
 public enum SeasonPhaseEnum
 {
