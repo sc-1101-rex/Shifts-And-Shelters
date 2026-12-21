@@ -1,5 +1,6 @@
 package data.sc1101rex.shiftsandshelters.math;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 
 public final class SeasonMath
@@ -76,6 +77,29 @@ public final class SeasonMath
         return Math.clamp(baseHumidity + seasonalHumidityProgression * HUMIDITY_SWING_SCALAR,
                 NORMALIZED_MIN,
                 NORMALIZED_MAX);
+    }
+
+    public static double computeTemperatureAtPlayer(final ServerPlayer player)
+    {
+        double playerZ = player.getZ();
+        double playerLat = SeasonMath.computeLat(playerZ, 0D);
+        double baseTemperature = SeasonMath.computeBaseTemperatureAtLat(playerLat);
+
+        // Update yearProgress such that it takes in the current phase after season shifts are added.
+        return SeasonMath.computeSeasonPhaseTemperature(
+                baseTemperature,
+                playerLat);
+    }
+
+    public static double computeHumidityAtPlayer(final ServerPlayer player)
+    {
+        double playerZ = player.getZ();
+        double playerLat = SeasonMath.computeLat(playerZ, 0D);
+        double baseHumidity = SeasonMath.computeBaseHumidityAtLat(playerLat);
+
+        // Update yearProgress such that it takes in the current phase after season shifts are added.
+        return SeasonMath.computeSeasonPhaseHumidity(
+                baseHumidity);
     }
 
     public static double normalizeTicksToYear(long ticks)
