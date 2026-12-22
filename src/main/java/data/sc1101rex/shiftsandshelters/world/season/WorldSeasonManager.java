@@ -1,9 +1,9 @@
-package data.sc1101rex.shiftsandshelters.season;
+package data.sc1101rex.shiftsandshelters.world.season;
 
 import data.sc1101rex.shiftsandshelters.data.SeasonSavedData;
 import net.minecraft.server.MinecraftServer;
 
-public class WorldSeasonClock
+public class WorldSeasonManager
 {
     private static double currentYearProgress = 0D;
     private static SeasonSavedData activeSavedData;

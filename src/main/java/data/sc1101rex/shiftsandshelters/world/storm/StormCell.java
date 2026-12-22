@@ -1,4 +1,4 @@
-package data.sc1101rex.shiftsandshelters.storm;
+package data.sc1101rex.shiftsandshelters.world.storm;
 
 import java.util.Random;
 

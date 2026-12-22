@@ -3,7 +3,7 @@ package data.sc1101rex.shiftsandshelters.command.season.debug;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.season.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -37,9 +37,9 @@ public class SeasonDebugSetCommand
     {
         double toMove = SeasonMath.normalizeTicksToYear(ticks);
 
-        WorldSeasonClock.moveYearProgress(toMove);
+        WorldSeasonManager.moveYearProgress(toMove);
         player.sendSystemMessage(SystemMessageFormatting.debugMsg("Modified Current Year Progress",
-                "now " + String.format("%.3f", WorldSeasonClock.getCurrentYearProgress()) + " (modified by: "
+                "now " + String.format("%.3f", WorldSeasonManager.getCurrentYearProgress()) + " (modified by: "
                      + String.format("%.3f", toMove) + ")"));
         return 1;
     }

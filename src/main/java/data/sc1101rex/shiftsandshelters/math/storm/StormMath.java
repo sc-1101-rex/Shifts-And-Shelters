@@ -1,7 +1,7 @@
 package data.sc1101rex.shiftsandshelters.math.storm;
 
-import data.sc1101rex.shiftsandshelters.storm.StormCell;
-import data.sc1101rex.shiftsandshelters.storm.StormIntensityEnum;
+import data.sc1101rex.shiftsandshelters.world.storm.StormCell;
+import data.sc1101rex.shiftsandshelters.world.storm.StormIntensityEnum;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class StormMath

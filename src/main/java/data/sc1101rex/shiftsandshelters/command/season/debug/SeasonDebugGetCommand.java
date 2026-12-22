@@ -2,7 +2,7 @@ package data.sc1101rex.shiftsandshelters.command.season.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.season.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -67,7 +67,7 @@ public class SeasonDebugGetCommand
 
     private static int getCurrentYearProgress(final ServerPlayer player)
     {
-        double currentYearProgress = WorldSeasonClock.getCurrentYearProgress();
+        double currentYearProgress = WorldSeasonManager.getCurrentYearProgress();
 
         player.sendSystemMessage(SystemMessageFormatting.debugMsg(
                 "Current Year Progress",

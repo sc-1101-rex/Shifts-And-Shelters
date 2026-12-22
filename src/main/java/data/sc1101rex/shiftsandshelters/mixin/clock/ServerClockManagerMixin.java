@@ -1,7 +1,7 @@
 package data.sc1101rex.shiftsandshelters.mixin.clock;
 
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.season.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
@@ -105,7 +105,7 @@ public abstract class ServerClockManagerMixin
 
         if (delta > 0L)
         {
-            WorldSeasonClock.moveYearProgress(SeasonMath.normalizeTicksToYear(delta));
+            WorldSeasonManager.moveYearProgress(SeasonMath.normalizeTicksToYear(delta));
         }
     }
 

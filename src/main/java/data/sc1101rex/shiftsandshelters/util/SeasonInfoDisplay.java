@@ -1,8 +1,8 @@
 package data.sc1101rex.shiftsandshelters.util;
 
-import data.sc1101rex.shiftsandshelters.season.SeasonEnum;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonEnum;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.season.SeasonPhaseEnum;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonPhaseEnum;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 

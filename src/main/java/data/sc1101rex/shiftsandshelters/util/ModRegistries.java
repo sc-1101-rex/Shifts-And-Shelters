@@ -3,7 +3,7 @@ package data.sc1101rex.shiftsandshelters.util;
 import data.sc1101rex.shiftsandshelters.command.season.SeasonCommand;
 import data.sc1101rex.shiftsandshelters.command.season.debug.SeasonDebugGetCommand;
 import data.sc1101rex.shiftsandshelters.command.season.debug.SeasonDebugSetCommand;
-import data.sc1101rex.shiftsandshelters.season.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -28,7 +28,7 @@ public class ModRegistries
 
     private static void registerSeasonClock()
     {
-        ServerLifecycleEvents.SERVER_STARTED.register(WorldSeasonClock::loadFromServer);
+        ServerLifecycleEvents.SERVER_STARTED.register(WorldSeasonManager::loadFromServer);
     }
 
     private static void registerSeasonInfoDisplay()
