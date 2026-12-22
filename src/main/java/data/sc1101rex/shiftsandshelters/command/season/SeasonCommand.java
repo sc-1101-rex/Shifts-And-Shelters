@@ -1,4 +1,4 @@
-package data.sc1101rex.shiftsandshelters.command;
+package data.sc1101rex.shiftsandshelters.command.season;
 
 import com.mojang.brigadier.CommandDispatcher;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonEnum;

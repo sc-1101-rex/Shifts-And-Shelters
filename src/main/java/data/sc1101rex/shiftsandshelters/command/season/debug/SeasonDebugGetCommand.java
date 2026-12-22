@@ -1,4 +1,4 @@
-package data.sc1101rex.shiftsandshelters.command.debug;
+package data.sc1101rex.shiftsandshelters.command.season.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
-public class GetDebugCommand
+public class SeasonDebugGetCommand
 {
     private static final PermissionCheck COMMAND_PERMISSION =
             new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
