@@ -1,4 +1,4 @@
-package data.sc1101rex.shiftsandshelters.math.storm;
+package data.sc1101rex.shiftsandshelters.storm;
 
 public enum StormIntensityEnum
 {

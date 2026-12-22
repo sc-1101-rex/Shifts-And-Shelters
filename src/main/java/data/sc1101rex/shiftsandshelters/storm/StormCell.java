@@ -1,8 +1,5 @@
 package data.sc1101rex.shiftsandshelters.storm;
 
-import data.sc1101rex.shiftsandshelters.math.storm.StormIntensityEnum;
-import data.sc1101rex.shiftsandshelters.math.storm.StormTypeEnum;
-
 import java.util.Random;
 
 public class StormCell

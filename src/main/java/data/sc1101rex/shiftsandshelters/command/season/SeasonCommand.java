@@ -1,10 +1,10 @@
 package data.sc1101rex.shiftsandshelters.command.season;
 
 import com.mojang.brigadier.CommandDispatcher;
-import data.sc1101rex.shiftsandshelters.math.season.SeasonEnum;
+import data.sc1101rex.shiftsandshelters.season.SeasonEnum;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.math.season.SeasonPhaseEnum;
-import data.sc1101rex.shiftsandshelters.math.season.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.season.SeasonPhaseEnum;
+import data.sc1101rex.shiftsandshelters.season.WorldSeasonClock;
 import data.sc1101rex.shiftsandshelters.util.SeasonInfoDisplay;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;

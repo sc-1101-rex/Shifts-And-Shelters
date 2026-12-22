@@ -1,5 +1,8 @@
 package data.sc1101rex.shiftsandshelters.math.season;
 
+import data.sc1101rex.shiftsandshelters.season.SeasonEnum;
+import data.sc1101rex.shiftsandshelters.season.SeasonPhaseEnum;
+import data.sc1101rex.shiftsandshelters.season.WorldSeasonClock;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 
