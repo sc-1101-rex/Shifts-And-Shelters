@@ -88,7 +88,7 @@ public final class StormMath
 
     public static void decayStormCell(StormCell stormCell, boolean isOverMountain, long deltaTicks)
     {
-        double toDecay = isOverMountain ? stormCell.getType().getMountainDecayMultiplier() : 1D;
+        double toDecay = isOverMountain ? stormCell.getType().getMountainDecayMultiplier() : 0.25D;
         double lastIntensity = stormCell.getIntensity();
 
         toDecay *= STORM_CELL_DECAY_RATE;

@@ -35,6 +35,7 @@ public class ModRegistries
 
     private static void registerStormManager()
     {
+        ServerLifecycleEvents.SERVER_STARTED.register(WorldStormManager::loadFromServer);
         ServerPlayConnectionEvents.DISCONNECT.register((listener, server) ->
                 WorldStormManager.removeByUUID(listener.player.getUUID()));
     }

@@ -20,6 +20,7 @@ public abstract class ServerLevelMixin
             return;
         }
 
+        WorldStormManager.spawnStormCell(serverLevel);
         WorldStormManager.updateStormOnClient(serverLevel);
         ci.cancel();
     }

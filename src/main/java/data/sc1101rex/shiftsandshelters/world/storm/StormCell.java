@@ -1,5 +1,8 @@
 package data.sc1101rex.shiftsandshelters.world.storm;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import java.util.Random;
 
 public class StormCell
@@ -12,6 +15,30 @@ public class StormCell
     private double velocityX;
     private double velocityZ;
     private boolean isDissipated;
+
+    public static final Codec<StormCell> CODEC = RecordCodecBuilder.create(stormCellInstance ->
+            stormCellInstance.group(
+                    Codec.STRING.xmap(StormTypeEnum::valueOf, Enum::name)
+                            .fieldOf("type")
+                            .forGetter(StormCell::getType),
+                    Codec.DOUBLE.fieldOf("intensity").forGetter(StormCell::getIntensity),
+                    Codec.DOUBLE.fieldOf("radius").forGetter(StormCell::getRadius),
+                    Codec.DOUBLE.fieldOf("position_x").forGetter(StormCell::getPositionX),
+                    Codec.DOUBLE.fieldOf("position_z").forGetter(StormCell::getPositionZ),
+                    Codec.DOUBLE.fieldOf("velocity_x").forGetter(StormCell::getVelocityX),
+                    Codec.DOUBLE.fieldOf("velocity_z").forGetter(StormCell::getVelocityZ)
+            ).apply(stormCellInstance, (type,
+                                        intensity,
+                                        radius,
+                                        positionX,
+                                        positionZ,
+                                        velocityX,
+                                        velocityZ) ->
+                    new Builder()
+                        .type(type)
+                        .position(positionX, positionZ)
+                        .velocity(velocityX, velocityZ)
+                        .buildExact(intensity, radius)));
 
     private StormCell(StormTypeEnum type,
                       double intensity,
@@ -151,6 +178,18 @@ public class StormCell
                     type,
                     rand.nextDouble(intensitySpan) + this.intensity.getMinIntensity(),
                     rand.nextDouble(radiusSpan) + this.type.getMinRadius(),
+                    this.positionX,
+                    this.positionZ,
+                    this.velocityX,
+                    this.velocityZ);
+        }
+
+        public StormCell buildExact(double intensity, double radius)
+        {
+            return new StormCell(
+                    this.type,
+                    intensity,
+                    radius,
                     this.positionX,
                     this.positionZ,
                     this.velocityX,

@@ -4,8 +4,8 @@ public enum StormIntensityEnum
 {
     CLEAR(0.0D, 0.0D),
     DRIZZLE(0.0D, 0.25D),
-    RAIN(0.25D, 0.75D),
-    DOWNPOUR(0.75D, 1D);
+    RAIN(0.25D, 0.65D),
+    DOWNPOUR(0.65D, 1D);
 
     private final double minIntensity;
     private final double maxIntensity;

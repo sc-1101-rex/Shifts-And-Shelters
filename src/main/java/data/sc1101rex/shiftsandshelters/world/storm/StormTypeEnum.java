@@ -2,8 +2,8 @@ package data.sc1101rex.shiftsandshelters.world.storm;
 
 public enum StormTypeEnum
 {
-    MARITIME(500D, 900D, 4.0D),
-    OROGRAPHIC(250D, 450D, 3.0D);
+    MARITIME(1000D, 1800D, 2.0D),
+    OROGRAPHIC(500D, 900D, 1.5D);
 
     private final double minRadius;
     private final double maxRadius;
