@@ -130,4 +130,12 @@ public final class StormMath
 
         return Math.clamp(1D - ratio, STORM_CELL_MIN_INTENSITY, STORM_CELL_MAX_INTENSITY);
     }
+
+    public static float computeThunderLevel(float currentIntensity)
+    {
+        float threshold = (float) StormIntensityEnum.DOWNPOUR.getMinIntensity();
+        float thunderLevel = (currentIntensity - threshold) / ((float) STORM_CELL_MAX_INTENSITY - threshold);
+
+        return Math.clamp(thunderLevel, (float) STORM_CELL_MIN_INTENSITY, (float) STORM_CELL_MAX_INTENSITY);
+    }
 }

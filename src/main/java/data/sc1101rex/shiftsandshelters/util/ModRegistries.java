@@ -4,6 +4,7 @@ import data.sc1101rex.shiftsandshelters.command.season.SeasonCommand;
 import data.sc1101rex.shiftsandshelters.command.season.debug.SeasonDebugGetCommand;
 import data.sc1101rex.shiftsandshelters.command.season.debug.SeasonDebugSetCommand;
 import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
+import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -14,7 +15,8 @@ public class ModRegistries
     public static void registerModUtils()
     {
         registerCommands();
-        registerSeasonClock();
+        registerSeasonManager();
+        registerStormManager();
         registerSeasonInfoDisplay();
     }
 
@@ -26,9 +28,15 @@ public class ModRegistries
         CommandRegistrationCallback.EVENT.register(SeasonCommand::register);
     }
 
-    private static void registerSeasonClock()
+    private static void registerSeasonManager()
     {
         ServerLifecycleEvents.SERVER_STARTED.register(WorldSeasonManager::loadFromServer);
+    }
+
+    private static void registerStormManager()
+    {
+        ServerPlayConnectionEvents.DISCONNECT.register((listener, server) ->
+                WorldStormManager.removeByUUID(listener.player.getUUID()));
     }
 
     private static void registerSeasonInfoDisplay()

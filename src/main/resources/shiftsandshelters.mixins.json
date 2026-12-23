@@ -3,7 +3,10 @@
 	"package": "data.sc1101rex.shiftsandshelters.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"clock.ServerClockManagerMixin"
+		"server.clock.ServerClockManagerMixin",
+		"world.level.LevelMixin",
+		"server.MinecraftServerMixin",
+		"server.level.ServerLevelMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
