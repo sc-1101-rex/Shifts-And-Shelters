@@ -1,9 +1,9 @@
-package data.sc1101rex.shiftsandshelters.command.debug;
+package data.sc1101rex.shiftsandshelters.command.season.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
-import data.sc1101rex.shiftsandshelters.math.SeasonMath;
-import data.sc1101rex.shiftsandshelters.math.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
+import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -13,7 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
-public class SetDebugCommand
+public class SeasonDebugSetCommand
 {
     private static final PermissionCheck COMMAND_PERMISSION =
             new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
@@ -37,9 +37,9 @@ public class SetDebugCommand
     {
         double toMove = SeasonMath.normalizeTicksToYear(ticks);
 
-        WorldSeasonClock.moveYearProgress(toMove);
+        WorldSeasonManager.moveYearProgress(toMove);
         player.sendSystemMessage(SystemMessageFormatting.debugMsg("Modified Current Year Progress",
-                "now " + String.format("%.3f", WorldSeasonClock.getCurrentYearProgress()) + " (modified by: "
+                "now " + String.format("%.3f", WorldSeasonManager.getCurrentYearProgress()) + " (modified by: "
                      + String.format("%.3f", toMove) + ")"));
         return 1;
     }

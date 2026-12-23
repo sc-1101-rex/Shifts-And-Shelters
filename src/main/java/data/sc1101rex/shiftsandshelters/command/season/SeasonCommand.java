@@ -1,16 +1,15 @@
-package data.sc1101rex.shiftsandshelters.command;
+package data.sc1101rex.shiftsandshelters.command.season;
 
 import com.mojang.brigadier.CommandDispatcher;
-import data.sc1101rex.shiftsandshelters.math.SeasonEnum;
-import data.sc1101rex.shiftsandshelters.math.SeasonMath;
-import data.sc1101rex.shiftsandshelters.math.SeasonPhaseEnum;
-import data.sc1101rex.shiftsandshelters.math.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonEnum;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonPhaseEnum;
+import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SeasonInfoDisplay;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
@@ -57,7 +56,7 @@ public class SeasonCommand
 
     private static int advanceSeasonPhase(final ServerPlayer player)
     {
-        WorldSeasonClock.moveYearProgress(SeasonMath.SEASON_PHASE_LENGTH);
+        WorldSeasonManager.moveYearProgress(SeasonMath.SEASON_PHASE_LENGTH);
 
         SeasonEnum currentSeason = SeasonMath.getCurrentSeason();
         SeasonPhaseEnum currentSeasonPhase = SeasonMath.getCurrentSeasonPhase();
@@ -69,7 +68,7 @@ public class SeasonCommand
 
     private static int advanceSeason(final ServerPlayer player)
     {
-        WorldSeasonClock.moveYearProgress(SeasonMath.SEASON_LENGTH);
+        WorldSeasonManager.moveYearProgress(SeasonMath.SEASON_LENGTH);
 
         SeasonEnum currentSeason = SeasonMath.getCurrentSeason();
         SeasonPhaseEnum currentSeasonPhase = SeasonMath.getCurrentSeasonPhase();

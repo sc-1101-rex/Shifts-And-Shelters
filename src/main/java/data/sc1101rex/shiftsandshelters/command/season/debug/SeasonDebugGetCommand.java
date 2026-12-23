@@ -1,8 +1,8 @@
-package data.sc1101rex.shiftsandshelters.command.debug;
+package data.sc1101rex.shiftsandshelters.command.season.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
-import data.sc1101rex.shiftsandshelters.math.SeasonMath;
-import data.sc1101rex.shiftsandshelters.math.WorldSeasonClock;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
+import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 
-public class GetDebugCommand
+public class SeasonDebugGetCommand
 {
     private static final PermissionCheck COMMAND_PERMISSION =
             new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
@@ -67,7 +67,7 @@ public class GetDebugCommand
 
     private static int getCurrentYearProgress(final ServerPlayer player)
     {
-        double currentYearProgress = WorldSeasonClock.getCurrentYearProgress();
+        double currentYearProgress = WorldSeasonManager.getCurrentYearProgress();
 
         player.sendSystemMessage(SystemMessageFormatting.debugMsg(
                 "Current Year Progress",

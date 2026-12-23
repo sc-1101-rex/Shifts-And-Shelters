@@ -1,5 +1,8 @@
-package data.sc1101rex.shiftsandshelters.math;
+package data.sc1101rex.shiftsandshelters.math.season;
 
+import data.sc1101rex.shiftsandshelters.world.season.SeasonEnum;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonPhaseEnum;
+import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 
@@ -63,7 +66,7 @@ public final class SeasonMath
     public static double computeSeasonPhaseTemperature(double baseTemperature, double lat)
     {
         double seasonalTemperatureProgression = Math.sin(2D * Math.PI
-                * (WorldSeasonClock.getCurrentYearProgress() - SEASON_PHASE_LENGTH));
+                * (WorldSeasonManager.getCurrentYearProgress() - SEASON_PHASE_LENGTH));
         double swingAmplitude = EQUATORAL_SWING_INTERVAL + POLAR_SWING_SCALAR * Math.abs(lat);
         return Math.clamp(baseTemperature + seasonalTemperatureProgression * swingAmplitude,
                 NORMALIZED_MIN,
@@ -73,7 +76,7 @@ public final class SeasonMath
     public static double computeSeasonPhaseHumidity(double baseHumidity)
     {
         double seasonalHumidityProgression = Math.cos(2D * Math.PI
-                * (WorldSeasonClock.getCurrentYearProgress() - SEASON_PHASE_LENGTH));
+                * (WorldSeasonManager.getCurrentYearProgress() - SEASON_PHASE_LENGTH));
         return Math.clamp(baseHumidity + seasonalHumidityProgression * HUMIDITY_SWING_SCALAR,
                 NORMALIZED_MIN,
                 NORMALIZED_MAX);
@@ -130,7 +133,7 @@ public final class SeasonMath
 
     public static SeasonEnum getCurrentSeason()
     {
-        double currentYearProgress = WorldSeasonClock.getCurrentYearProgress();
+        double currentYearProgress = WorldSeasonManager.getCurrentYearProgress();
 
         int seasonIndex = (int) Math.floor(currentYearProgress / SEASON_LENGTH);
         return SeasonEnum.values()[seasonIndex];
@@ -138,7 +141,7 @@ public final class SeasonMath
 
     public static SeasonPhaseEnum getCurrentSeasonPhase()
     {
-        double currentYearProgress = WorldSeasonClock.getCurrentYearProgress();
+        double currentYearProgress = WorldSeasonManager.getCurrentYearProgress();
 
         int phaseIndex = (int) Math.floor(currentYearProgress / SEASON_PHASE_LENGTH) % 2;
         return SeasonPhaseEnum.values()[phaseIndex];
