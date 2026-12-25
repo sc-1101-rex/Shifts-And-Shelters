@@ -1,6 +1,5 @@
 package data.sc1101rex.shiftsandshelters.world.storm;
 
-import data.sc1101rex.shiftsandshelters.ShiftsAndShelters;
 import data.sc1101rex.shiftsandshelters.data.StormSavedData;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
 import data.sc1101rex.shiftsandshelters.math.storm.StormMath;
@@ -22,7 +21,7 @@ public class WorldStormManager
     private static final Map<UUID, Float> LAST_INTENSITY_SENT_TO_PLAYERS = new HashMap<>();
     private static final int REFRESH_INTERVAL_TICKS = 20;
     private static final float MIN_RAIN_LEVEL_CHANGE = 0.02F;
-    private static final long TEST_SPAWN_INTERVAL_TICKS = 200L;
+    private static final long SPAWN_INTERVAL_TICKS = 200L;
     private static final int MAX_SIMULTANEOUS_STORM_CELLS = 8;
     private static final Random STORM_RAND = new Random();
     private static final double IDEAL_HUMIDITY_THRESHOLD = -0.25D;
@@ -47,7 +46,7 @@ public class WorldStormManager
 
     public static void spawnStormCell(ServerLevel serverLevel)
     {
-        if (serverLevel.getServer().getTickCount() % TEST_SPAWN_INTERVAL_TICKS != 0)
+        if (serverLevel.getServer().getTickCount() % SPAWN_INTERVAL_TICKS != 0)
         {
             return;
         }
@@ -59,7 +58,9 @@ public class WorldStormManager
         }
 
         double angle = STORM_RAND.nextDouble(2D * Math.PI);
-        double offsetDistance = StormTypeEnum.MARITIME.getMaxRadius() + STORM_RAND.nextDouble(120D) + 100D;
+        double maxPossibleRadius = StormTypeEnum.MARITIME.getMaxRadius()
+                * Math.max(1.0D, SeasonMath.getCurrentSeason().getStormRadiusMultiplier());
+        double offsetDistance = maxPossibleRadius + STORM_RAND.nextDouble(120D) + 100D;
 
         // Assume facing north = 0 rads, negate offsetZ as positive Z is south
         double offsetX = offsetDistance * Math.cos(angle);
@@ -92,7 +93,14 @@ public class WorldStormManager
         double latitude = SeasonMath.computeLat(candidateZ, 0D);
         double humidityAtCandidate = SeasonMath.computeBaseHumidityAtLat(latitude);
 
-        if (humidityAtCandidate < IDEAL_HUMIDITY_THRESHOLD)
+        double humidityThreshold = Math.clamp(IDEAL_HUMIDITY_THRESHOLD
+                        + SeasonMath.getCurrentSeason().getStormIdealHumidityVariance()
+                        + SeasonMath.getCurrentSeasonPhase().getStormIdealHumidityVariance(),
+                SeasonMath.NORMALIZED_MIN, SeasonMath.NORMALIZED_MAX);
+
+        // Will never return if humidityThreshold is -1;
+        // always return if humidityThreshold is 1, unless humidityAtCandidate is 1
+        if (humidityAtCandidate < humidityThreshold)
         {
             return;
         }
@@ -114,7 +122,8 @@ public class WorldStormManager
         double dx = anchorPlayer.getX() - candidateX;
         double dz = anchorPlayer.getZ() - candidateZ;
         double distance = Math.hypot(dx, dz);
-        double speed = STORM_RAND.nextDouble(STORM_SPEED_VARIANCE) + STORM_SPEED_THRESHOLD;
+        double speed = (STORM_RAND.nextDouble(STORM_SPEED_VARIANCE) + STORM_SPEED_THRESHOLD)
+                * SeasonMath.getCurrentSeason().getStormSpeedMultiplier();
         double velocityX = (dx / distance) * speed;
         double velocityZ = (dz / distance) * speed;
 
@@ -124,6 +133,7 @@ public class WorldStormManager
                 .intensity(stormIntensity)
                 .position(candidateX, candidateZ)
                 .velocity(velocityX, velocityZ)
+                .applyRadiusMultiplier(SeasonMath.getCurrentSeason().getStormRadiusMultiplier())
                 .build());
     }
 
