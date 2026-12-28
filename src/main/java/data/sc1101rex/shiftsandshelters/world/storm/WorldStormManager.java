@@ -17,15 +17,19 @@ import java.util.*;
 
 public class WorldStormManager
 {
+    private static final Random STORM_RAND = new Random();
+
     private static final List<StormCell> ACTIVE_STORM_CELLS = new ArrayList<>();
     private static final Map<UUID, Float> LAST_INTENSITY_SENT_TO_PLAYERS = new HashMap<>();
+
     private static final int REFRESH_INTERVAL_TICKS = 20;
     private static final float MIN_RAIN_LEVEL_CHANGE = 0.02F;
     private static final long SPAWN_INTERVAL_TICKS = 200L;
     private static final int MAX_SIMULTANEOUS_STORM_CELLS = 8;
-    private static final Random STORM_RAND = new Random();
+
     private static final double IDEAL_HUMIDITY_THRESHOLD = -0.25D;
     private static final double BOOSTER_HUMIDITY_THRESHOLD = 0.5D;
+
     public static final double STORM_SPEED_VARIANCE = 0.40D;
     public static final double STORM_SPEED_THRESHOLD = 0.30D;
 
@@ -227,5 +231,10 @@ public class WorldStormManager
             activeSavedData.setActiveStormCells(ACTIVE_STORM_CELLS);
             activeSavedData.setDirty();
         }
+    }
+
+    public static List<StormCell> getActiveStormCells()
+    {
+        return ACTIVE_STORM_CELLS;
     }
 }

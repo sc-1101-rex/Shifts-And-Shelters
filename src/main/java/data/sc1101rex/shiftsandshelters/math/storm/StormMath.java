@@ -2,7 +2,10 @@ package data.sc1101rex.shiftsandshelters.math.storm;
 
 import data.sc1101rex.shiftsandshelters.world.storm.StormCell;
 import data.sc1101rex.shiftsandshelters.world.storm.StormIntensityEnum;
+import data.sc1101rex.shiftsandshelters.world.storm.StormTypeEnum;
 import net.minecraft.server.level.ServerPlayer;
+
+import java.util.Locale;
 
 public final class StormMath
 {
@@ -137,5 +140,29 @@ public final class StormMath
         float thunderLevel = (currentIntensity - threshold) / ((float) STORM_CELL_MAX_INTENSITY - threshold);
 
         return Math.clamp(thunderLevel, (float) STORM_CELL_MIN_INTENSITY, (float) STORM_CELL_MAX_INTENSITY);
+    }
+
+    public static StormTypeEnum getStormTypeByName(String name)
+    {
+        for (StormTypeEnum type : StormTypeEnum.values())
+        {
+            if (name.equalsIgnoreCase(type.getName()))
+            {
+                return type;
+            }
+        }
+        throw new IllegalArgumentException("The name " + name + " does not correspond to any Storm Type!");
+    }
+
+    public static StormIntensityEnum getStormIntensityByName(String name)
+    {
+        for (StormIntensityEnum intensity : StormIntensityEnum.values())
+        {
+            if (name.equalsIgnoreCase(intensity.getName()))
+            {
+                return intensity;
+            }
+        }
+        throw new IllegalArgumentException("The name " + name + " does not correspond to any Storm Intensity!");
     }
 }

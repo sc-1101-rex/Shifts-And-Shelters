@@ -3,6 +3,7 @@ package data.sc1101rex.shiftsandshelters.util;
 import data.sc1101rex.shiftsandshelters.world.season.SeasonEnum;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
 import data.sc1101rex.shiftsandshelters.world.season.SeasonPhaseEnum;
+import data.sc1101rex.shiftsandshelters.world.storm.StormCell;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -14,10 +15,18 @@ public final class SystemMessageFormatting
         throw new UnsupportedOperationException("You may not instantiate SystemMessageFormatting as an object!");
     }
 
-    public static Component debugMsg(String context, String msg)
+    public static Component debugSeasonMsg(String context, String msg)
     {
         return conjoin(
                 buildLiteralComponent("[Season Debug] ", ChatFormatting.AQUA),
+                buildLiteralComponent(context + ": ", ChatFormatting.GREEN),
+                buildLiteralComponent(msg, ChatFormatting.WHITE));
+    }
+
+    public static Component debugStormMsg(String context, String msg)
+    {
+        return conjoin(
+                buildLiteralComponent("[Storm Debug] ", ChatFormatting.DARK_AQUA),
                 buildLiteralComponent(context + ": ", ChatFormatting.GREEN),
                 buildLiteralComponent(msg, ChatFormatting.WHITE));
     }
@@ -61,6 +70,16 @@ public final class SystemMessageFormatting
                         currentSeasonPhase.getName() + " " + currentSeason.getName(),
                         ChatFormatting.GRAY,
                         ChatFormatting.ITALIC)
+        );
+    }
+
+    public static Component displayStormCell(String context, String info)
+    {
+        return conjoin(
+                buildLiteralComponent(" - " + context + ": ", ChatFormatting.DARK_GREEN),
+                buildLiteralComponent(info,
+                        ChatFormatting.ITALIC,
+                        ChatFormatting.GRAY)
         );
     }
 
