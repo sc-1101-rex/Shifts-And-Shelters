@@ -8,6 +8,9 @@
 		"server.MinecraftServerMixin",
 		"server.level.ServerLevelMixin"
 	],
+	"client": [
+		"client.renderer.fog.environment.AtmosphericFogEnvironmentMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},
