@@ -2,6 +2,7 @@ package data.sc1101rex.shiftsandshelters.world.storm;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
 
 import java.util.Random;
 
@@ -136,6 +137,7 @@ public class StormCell
         private double positionZ = 0D;
         private double velocityX = 0D;
         private double velocityZ = 0D;
+        private double radiusMultiplier = 1D;
 
         public Builder type(StormTypeEnum type)
         {
@@ -168,6 +170,12 @@ public class StormCell
             return this;
         }
 
+        public Builder applyRadiusMultiplier(double radiusMultiplier)
+        {
+            this.radiusMultiplier = radiusMultiplier;
+            return this;
+        }
+
         public StormCell build()
         {
             Random rand = new Random();
@@ -177,7 +185,7 @@ public class StormCell
             return new StormCell(
                     type,
                     rand.nextDouble(intensitySpan) + this.intensity.getMinIntensity(),
-                    rand.nextDouble(radiusSpan) + this.type.getMinRadius(),
+                    (rand.nextDouble(radiusSpan) + this.type.getMinRadius()) * this.radiusMultiplier,
                     this.positionX,
                     this.positionZ,
                     this.velocityX,

@@ -19,8 +19,8 @@ public final class SeasonMath
     private static final long TICKS_IN_ONE_SEASON = 4 * TICKS_IN_ONE_WEEK;
     private static final long TICKS_IN_ONE_YEAR = 4 * TICKS_IN_ONE_SEASON;
 
-    private static final double NORMALIZED_MIN = -1.0D;
-    private static final double NORMALIZED_MAX = 1.0D;
+    public static final double NORMALIZED_MIN = -1.0D;
+    public static final double NORMALIZED_MAX = 1.0D;
 
     private static final double MIN_CELSIUS = -40.0D;
     private static final double MAX_CELSIUS = 45.0D;

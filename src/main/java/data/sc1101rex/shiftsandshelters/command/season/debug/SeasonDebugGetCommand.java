@@ -38,7 +38,7 @@ public class SeasonDebugGetCommand
     {
         double temperature = SeasonMath.computeTemperatureAtPlayer(player);
 
-        player.sendSystemMessage(SystemMessageFormatting.debugMsg(
+        player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Temperature",
                 String.format("%.3f", SeasonMath.convertToCelsius(temperature))));
         return 1;
@@ -48,7 +48,7 @@ public class SeasonDebugGetCommand
     {
         double humidity = SeasonMath.computeHumidityAtPlayer(player);
 
-        player.sendSystemMessage(SystemMessageFormatting.debugMsg(
+        player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Humidity",
                 String.format("%.3f", SeasonMath.convertToHumidityPercent(humidity))));
         return 1;
@@ -59,7 +59,7 @@ public class SeasonDebugGetCommand
         double playerZ = player.getZ();
         double playerLat = SeasonMath.computeLat(playerZ, 0D);
 
-        player.sendSystemMessage(SystemMessageFormatting.debugMsg(
+        player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Latitude",
                 String.format("%.3f", playerLat)));
         return 1;
@@ -69,7 +69,7 @@ public class SeasonDebugGetCommand
     {
         double currentYearProgress = WorldSeasonManager.getCurrentYearProgress();
 
-        player.sendSystemMessage(SystemMessageFormatting.debugMsg(
+        player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Current Year Progress",
                 String.format("%.3f", currentYearProgress)));
         return 1;

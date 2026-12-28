@@ -38,7 +38,7 @@ public class SeasonDebugSetCommand
         double toMove = SeasonMath.normalizeTicksToYear(ticks);
 
         WorldSeasonManager.moveYearProgress(toMove);
-        player.sendSystemMessage(SystemMessageFormatting.debugMsg("Modified Current Year Progress",
+        player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg("Modified Current Year Progress",
                 "now " + String.format("%.3f", WorldSeasonManager.getCurrentYearProgress()) + " (modified by: "
                      + String.format("%.3f", toMove) + ")"));
         return 1;
