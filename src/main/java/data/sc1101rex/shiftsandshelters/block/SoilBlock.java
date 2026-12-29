@@ -85,7 +85,7 @@ public class SoilBlock extends Block implements Dryable, Soakable, BooleanPercol
         level.setBlock(pos, updateDistance(state, level, pos), Block.UPDATE_ALL);
     }
 
-    private static BlockState updateDistance(final BlockState state,
+    public static BlockState updateDistance(final BlockState state,
                                              final LevelAccessor level,
                                              final BlockPos pos)
     {

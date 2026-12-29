@@ -20,9 +20,13 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider
     @Override
     protected void addTags(HolderLookup.Provider registries)
     {
-        this.builder(ModBlockTags.POTENTIAL_ECOSYSTEM)
+        this.builder(ModBlockTags.DRYABLE)
+                .add(Blocks.MUD.properties().blockIdOrThrow());
+
+        this.builder(ModBlockTags.SOAKABLE)
                 .add(Blocks.DIRT.properties().blockIdOrThrow())
-                .add(Blocks.GRASS_BLOCK.properties().blockIdOrThrow());
+                .add(Blocks.GRASS_BLOCK.properties().blockIdOrThrow())
+                .add(ModBlocks.SOIL.properties().blockIdOrThrow());
 
         this.builder(ModBlockTags.MELTABLE)
                 .add(Blocks.SNOW.properties().blockIdOrThrow())

@@ -7,6 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 public interface Dryable
 {
@@ -39,5 +40,14 @@ public interface Dryable
         }
 
         level.setBlock(pos, state.setValue(wet, false), Block.UPDATE_ALL);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
+    }
+
+    default void dry(ServerLevel level,
+                     BlockPos pos,
+                     BlockState driedForm)
+    {
+        level.setBlock(pos, driedForm, Block.UPDATE_ALL);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(driedForm));
     }
 }

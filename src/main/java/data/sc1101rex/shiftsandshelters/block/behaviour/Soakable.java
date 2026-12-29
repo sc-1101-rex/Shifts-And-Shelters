@@ -7,6 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 public interface Soakable
 {
@@ -38,5 +39,14 @@ public interface Soakable
         }
 
         level.setBlock(pos, state.setValue(wet, true), Block.UPDATE_ALL);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
+    }
+
+    default void soak(ServerLevel level,
+                      BlockPos pos,
+                      BlockState soakedForm)
+    {
+        level.setBlock(pos, soakedForm, Block.UPDATE_ALL);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(soakedForm));
     }
 }

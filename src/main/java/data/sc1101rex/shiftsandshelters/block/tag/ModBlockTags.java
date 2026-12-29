@@ -7,8 +7,10 @@ import net.minecraft.world.level.block.Block;
 
 public class ModBlockTags
 {
-    public static final TagKey<Block> POTENTIAL_ECOSYSTEM =
-            TagKey.create(Registries.BLOCK, ShiftsAndShelters.id("potential_ecosystem"));
+    public static final TagKey<Block> DRYABLE =
+            TagKey.create(Registries.BLOCK, ShiftsAndShelters.id("dryable"));
+    public static final TagKey<Block> SOAKABLE =
+            TagKey.create(Registries.BLOCK, ShiftsAndShelters.id("soakable"));
     public static final TagKey<Block> MELTABLE =
             TagKey.create(Registries.BLOCK, ShiftsAndShelters.id("meltable"));
 
