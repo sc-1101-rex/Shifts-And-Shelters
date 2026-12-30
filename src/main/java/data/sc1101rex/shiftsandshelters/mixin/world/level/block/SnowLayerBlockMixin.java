@@ -1,6 +1,6 @@
 package data.sc1101rex.shiftsandshelters.mixin.world.level.block;
 
-import data.sc1101rex.shiftsandshelters.block.behaviour.RandomTickDispatcher;
+import data.sc1101rex.shiftsandshelters.block.behaviour.VanillaBlockTicker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -21,7 +21,7 @@ public abstract class SnowLayerBlockMixin
                                  RandomSource random,
                                  CallbackInfo ci)
     {
-        RandomTickDispatcher.meltThisBlock(state, level, pos, random);
+        VanillaBlockTicker.melt(state, level, pos, random);
         ci.cancel();
     }
 }

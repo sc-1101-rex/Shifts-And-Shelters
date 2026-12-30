@@ -12,7 +12,8 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider
 {
-    public ModBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture)
+    public ModBlockTagProvider(FabricPackOutput output,
+                               CompletableFuture<HolderLookup.Provider> registryLookupFuture)
     {
         super(output, registryLookupFuture);
     }

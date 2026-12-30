@@ -25,7 +25,8 @@ public class ModBlocks
                     .speedFactor(0.65F)
                     .sound(BlockSoundSets.MUD)));
 
-    private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function)
+    private static Block registerBlock(String name,
+                                       Function<BlockBehaviour.Properties, Block> function)
     {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, ShiftsAndShelters.id(name));
         Block toCreate = function.apply(BlockBehaviour.Properties.of().setId(key));
@@ -36,12 +37,12 @@ public class ModBlocks
                 toCreate);
     }
 
-    private static void registerBlockItem(String name, final Block block)
+    private static void registerBlockItem(String name,
+                                          final Block block)
     {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ShiftsAndShelters.id(name));
 
-        Registry.register(
-                BuiltInRegistries.ITEM,
+        Registry.register(BuiltInRegistries.ITEM,
                 ShiftsAndShelters.id(name),
                 new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(key)));
     }

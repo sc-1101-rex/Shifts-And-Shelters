@@ -1,8 +1,9 @@
 package data.sc1101rex.shiftsandshelters.util;
 
-import data.sc1101rex.shiftsandshelters.world.season.SeasonEnum;
-import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.world.season.SeasonPhaseEnum;
+import data.sc1101rex.shiftsandshelters.math.humidity.HumidityMath;
+import data.sc1101rex.shiftsandshelters.math.temperature.TemperatureMath;
+import data.sc1101rex.shiftsandshelters.world.season.Season;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -46,11 +47,11 @@ public class SeasonInfoDisplay
                 continue;
             }
 
-            double temperature = SeasonMath.computeTemperatureAtPlayer(player);
-            double humidity = SeasonMath.computeHumidityAtPlayer(player);
+            double temperature = TemperatureMath.seasonalTempAtPlayer(player);
+            double humidity = HumidityMath.seasonalHumidityAtPlayer(player);
 
-            SeasonEnum currentSeason = SeasonMath.getCurrentSeason();
-            SeasonPhaseEnum currentSeasonPhase = SeasonMath.getCurrentSeasonPhase();
+            Season currentSeason = SeasonManager.currentSeason();
+            Season.Phase currentSeasonPhase = SeasonManager.currentPhase();
 
             player.sendOverlayMessage(SystemMessageFormatting.seasonInfoOverlay(
                     temperature,

@@ -14,13 +14,13 @@ public interface Percolatable<T extends Comparable<T>>
 {
     double PERCOLATABLE_CHANCE = 0.25D;
 
-    default Optional<BlockPos> findPercolationTarget(ServerLevel level,
-                                                     BlockPos pos,
-                                                     BlockState state,
-                                                     Property<T> toPercolate,
-                                                     T value,
-                                                     Direction[] legalNeighbours,
-                                                     RandomSource random)
+    default Optional<BlockPos> toPercolate(ServerLevel level,
+                                           BlockPos pos,
+                                           BlockState state,
+                                           Property<T> property,
+                                           T value,
+                                           Direction[] neighbours,
+                                           RandomSource random)
     {
         // Skip if we "chose" not to percolate this attempt
         if (random.nextDouble() > PERCOLATABLE_CHANCE)
@@ -29,20 +29,20 @@ public interface Percolatable<T extends Comparable<T>>
         }
 
         // Skip if we cannot legally percolate
-        if (!state.hasProperty(toPercolate) || !this.checkLegalPercolation(state.getValue(toPercolate), value))
+        if (!state.hasProperty(property) || !this.isLegal(state.getValue(property), value))
         {
             return Optional.empty();
         }
 
         // Goes through each direction and pick one
         BlockPos.MutableBlockPos neighbourPos = new BlockPos.MutableBlockPos();
-        for (Direction direction : legalNeighbours)
+        for (Direction direction : neighbours)
         {
             neighbourPos.setWithOffset(pos, direction);
             BlockState neighbourBlockState = level.getBlockState(neighbourPos);
 
-            if (neighbourBlockState.hasProperty(toPercolate)
-                    && !neighbourBlockState.getValue(toPercolate).equals(value))
+            if (neighbourBlockState.hasProperty(property)
+                    && !neighbourBlockState.getValue(property).equals(value))
             {
                 return Optional.of(neighbourPos.immutable());
             }
@@ -50,14 +50,14 @@ public interface Percolatable<T extends Comparable<T>>
         return Optional.empty();
     }
 
-    default Optional<BlockPos> findPercolationTarget(ServerLevel level,
-                                                     BlockPos pos,
-                                                     BlockState state,
-                                                     Property<T> toPercolate,
-                                                     T value,
-                                                     RandomSource random)
+    default Optional<BlockPos> toPercolate(ServerLevel level,
+                                           BlockPos pos,
+                                           BlockState state,
+                                           Property<T> property,
+                                           T value,
+                                           RandomSource random)
     {
-        return this.findPercolationTarget(level, pos, state, toPercolate, value, Direction.values(), random);
+        return this.toPercolate(level, pos, state, property, value, Direction.values(), random);
     }
 
     default void percolate(ServerLevel level,
@@ -76,5 +76,5 @@ public interface Percolatable<T extends Comparable<T>>
         level.setBlock(targetPos, state.setValue(toPercolate, value), Block.UPDATE_ALL);
     }
 
-    boolean checkLegalPercolation(T sourceValue, T targetValue);
+    boolean isLegal(T sourceValue, T targetValue);
 }

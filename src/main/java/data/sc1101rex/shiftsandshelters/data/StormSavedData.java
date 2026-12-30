@@ -2,7 +2,7 @@ package data.sc1101rex.shiftsandshelters.data;
 
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import data.sc1101rex.shiftsandshelters.ShiftsAndShelters;
-import data.sc1101rex.shiftsandshelters.world.storm.StormCell;
+import data.sc1101rex.shiftsandshelters.world.storm.Storm;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -12,13 +12,13 @@ import java.util.List;
 
 public class StormSavedData extends SavedData
 {
-    private List<StormCell> activeStormCells;
+    private List<Storm> activeStorms;
 
     public static final SavedDataType<StormSavedData> TYPE = new SavedDataType<>(
             ShiftsAndShelters.id("active_storm_cells"),
             StormSavedData::new,
             RecordCodecBuilder.create(stormSavedDataInstance -> stormSavedDataInstance.group(
-                    StormCell.CODEC
+                    Storm.CODEC
                             .listOf()
                             .fieldOf("storm_cells")
                             .forGetter(StormSavedData::getActiveStormCells)
@@ -27,22 +27,22 @@ public class StormSavedData extends SavedData
 
     public StormSavedData()
     {
-        this.activeStormCells = new ArrayList<>();
+        this.activeStorms = new ArrayList<>();
     }
 
-    public StormSavedData(List<StormCell> activeStormCells)
+    public StormSavedData(List<Storm> activeStorms)
     {
-        this.activeStormCells = new ArrayList<>(activeStormCells);
+        this.activeStorms = new ArrayList<>(activeStorms);
     }
 
-    public List<StormCell> getActiveStormCells()
+    public List<Storm> getActiveStormCells()
     {
-        return this.activeStormCells;
+        return this.activeStorms;
     }
 
-    public void setActiveStormCells(List<StormCell> activeStormCells)
+    public void setActiveStormCells(List<Storm> activeStorms)
     {
-        this.activeStormCells.clear();
-        this.activeStormCells.addAll(activeStormCells);
+        this.activeStorms.clear();
+        this.activeStorms.addAll(activeStorms);
     }
 }

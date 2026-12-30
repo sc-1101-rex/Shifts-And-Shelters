@@ -29,10 +29,11 @@ public class StormDebugClearCommand
                                                 c.getSource().getLevel()))));
     }
 
-    private static int clearActiveStormCells(final ServerPlayer player, final ServerLevel serverLevel)
+    private static int clearActiveStormCells(final ServerPlayer player,
+                                             final ServerLevel serverLevel)
     {
-        WorldStormManager.wipeStormCells();
-        WorldStormManager.updateStormOnClient(serverLevel);
+        WorldStormManager.wipe();
+        WorldStormManager.updateClient(serverLevel);
         player.sendSystemMessage(SystemMessageFormatting.debugStormMsg("Clear Active Storm Cells",
                 "All active storm cells are no more!"));
         return 1;

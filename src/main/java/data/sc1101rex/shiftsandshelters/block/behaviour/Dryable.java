@@ -13,16 +13,16 @@ public interface Dryable
 {
     double DRY_CHANCE = 0.25D;
 
-    default boolean attemptDry(ServerLevel level,
-                               BlockPos pos,
-                               RandomSource random)
+    default boolean canDry(ServerLevel level,
+                           BlockPos pos,
+                           RandomSource random)
     {
         // If we "chose" to dry this attempt
         // If we are not locally raining
         // If we can see daylight
         // If no fluid is above us
         return random.nextDouble() < DRY_CHANCE
-                && WorldStormManager.getStormIntensityAt(pos.getX(), pos.getZ()) <= 0.0D
+                && WorldStormManager.stormIntensityAt(pos.getX(), pos.getZ()) <= 0.0D
                 && level.canSeeSky(pos.above())
                 && level.getFluidState(pos.above()).isEmpty();
     }

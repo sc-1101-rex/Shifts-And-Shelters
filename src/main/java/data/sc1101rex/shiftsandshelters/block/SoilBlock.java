@@ -32,7 +32,8 @@ public class SoilBlock extends Block implements Dryable, Soakable, BooleanPercol
         super(properties);
 
         // When Grass / Dirt become Soil, it'll change WET to true
-        this.registerDefaultState(this.getStateDefinition().any()
+        this.registerDefaultState(this.getStateDefinition()
+                .any()
                 .setValue(WET, false)
                 .setValue(DISTANCE, MAX_DISTANCE_FROM_A_LOG));
     }
@@ -51,13 +52,13 @@ public class SoilBlock extends Block implements Dryable, Soakable, BooleanPercol
                               BlockPos pos,
                               RandomSource random)
     {
-        if (state.getValue(WET) && this.attemptDry(level, pos, random))
+        if (state.getValue(WET) && this.canDry(level, pos, random))
         {
             this.dry(level, pos, state, WET);
             return;
         }
 
-        if (!state.getValue(WET) && this.attemptSoak(level, pos, random))
+        if (!state.getValue(WET) && this.canSoak(level, pos, random))
         {
             this.soak(level, pos, state, WET);
             return;
@@ -65,7 +66,7 @@ public class SoilBlock extends Block implements Dryable, Soakable, BooleanPercol
 
         if (state.getValue(WET))
         {
-            this.findPercolationTarget(level, pos, state, WET, state.getValue(WET), random)
+            this.toPercolate(level, pos, state, WET, state.getValue(WET), random)
                     .ifPresent(neighbourPos ->
                             this.percolate(
                                     level,
@@ -86,8 +87,8 @@ public class SoilBlock extends Block implements Dryable, Soakable, BooleanPercol
     }
 
     public static BlockState updateDistance(final BlockState state,
-                                             final LevelAccessor level,
-                                             final BlockPos pos)
+                                            final LevelAccessor level,
+                                            final BlockPos pos)
     {
         int newDistance = MAX_DISTANCE_FROM_A_LOG;
         BlockPos.MutableBlockPos neighbourPos = new BlockPos.MutableBlockPos();
@@ -95,6 +96,7 @@ public class SoilBlock extends Block implements Dryable, Soakable, BooleanPercol
         for (Direction direction : Direction.values())
         {
             neighbourPos.setWithOffset(pos, direction);
+
             newDistance = Math.min(newDistance, getDistanceAt(level.getBlockState(neighbourPos)) + 1);
             if (newDistance == 1)
             {

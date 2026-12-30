@@ -8,7 +8,7 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import data.sc1101rex.shiftsandshelters.math.storm.StormMath;
-import data.sc1101rex.shiftsandshelters.world.storm.StormTypeEnum;
+import data.sc1101rex.shiftsandshelters.world.storm.Storm;
 import net.minecraft.commands.ParseContext;
 import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.commands.suggestions.SuggestionContext;
@@ -19,7 +19,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 
-public class StormTypeArgument implements SerializableArgument<StormTypeEnum>
+public class StormTypeArgument implements SerializableArgument<Storm.Type>
 {
     public static final StormTypeArgument INSTANCE = new StormTypeArgument();
     public static final SerializableArgument.Type<StormTypeArgument> TYPE =
@@ -32,14 +32,15 @@ public class StormTypeArgument implements SerializableArgument<StormTypeEnum>
     private StormTypeArgument() {}
 
     @Override
-    public @NonNull StormTypeEnum parse(StringReader reader, @NonNull ParseContext context) throws CommandSyntaxException
+    public Storm.@NonNull Type parse(StringReader reader,
+                                     @NonNull ParseContext context) throws CommandSyntaxException
     {
         int startCursor = reader.getCursor();
         String rawName = reader.readUnquotedString();
 
         try
         {
-            return StormMath.getStormTypeByName(rawName.toLowerCase(Locale.ROOT));
+            return StormMath.typeByName(rawName.toLowerCase(Locale.ROOT));
         }
         catch (IllegalArgumentException e)
         {
@@ -49,7 +50,7 @@ public class StormTypeArgument implements SerializableArgument<StormTypeEnum>
     }
 
     @Override
-    public @NonNull Type<? extends SerializableArgument<StormTypeEnum>> type()
+    public @NonNull Type<? extends SerializableArgument<Storm.Type>> type()
     {
         return TYPE;
     }
@@ -58,17 +59,17 @@ public class StormTypeArgument implements SerializableArgument<StormTypeEnum>
     public @NonNull CompletableFuture<Suggestions> listSuggestions(@NonNull CommandContext<? extends SuggestionContext> context,
                                                                    @NonNull SuggestionsBuilder builder) throws CommandSyntaxException
     {
-        return SuggestionContext.suggest(Arrays.stream(StormTypeEnum.values()).map(StormTypeEnum::getName), builder);
+        return SuggestionContext.suggest(Arrays.stream(Storm.Type.values()).map(Storm.Type::casedName), builder);
     }
 
-    public static ArgumentType<StormTypeEnum> stormType()
+    public static ArgumentType<Storm.Type> stormType()
     {
         return INSTANCE.toBrigadier();
     }
 
-    public static StormTypeEnum getStormType(final CommandContext<?> context,
-                                             final String name) throws CommandSyntaxException
+    public static Storm.Type getStormType(final CommandContext<?> context,
+                                          final String name) throws CommandSyntaxException
     {
-        return context.getArgument(name, StormTypeEnum.class);
+        return context.getArgument(name, Storm.Type.class);
     }
 }

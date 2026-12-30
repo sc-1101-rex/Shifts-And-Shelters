@@ -1,7 +1,7 @@
 package data.sc1101rex.shiftsandshelters.mixin.world.level;
 
 import data.sc1101rex.shiftsandshelters.math.storm.StormMath;
-import data.sc1101rex.shiftsandshelters.world.storm.StormIntensityEnum;
+import data.sc1101rex.shiftsandshelters.world.storm.Storm;
 import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LevelMixin
 {
     @Inject(method = "precipitationAt", at = @At("HEAD"), cancellable = true)
-    private void precipitationAtMixin(BlockPos pos, CallbackInfoReturnable<Biome.Precipitation> cir)
+    private void precipitationAtMixin(BlockPos pos,
+                                      CallbackInfoReturnable<Biome.Precipitation> cir)
     {
         Level level = (Level) (Object) this;
         if (level.isClientSide()
@@ -25,8 +26,8 @@ public abstract class LevelMixin
             return;
         }
 
-        double intensity = WorldStormManager.getStormIntensityAt(pos.getX(), pos.getZ());
-        if (StormMath.classifyIntensity(intensity) == StormIntensityEnum.CLEAR
+        double intensity = WorldStormManager.stormIntensityAt(pos.getX(), pos.getZ());
+        if (StormMath.classifyIntensity(intensity) == Storm.Intensity.CLEAR
                 || !level.canSeeSky(pos)
                 || level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() > pos.getY())
         {

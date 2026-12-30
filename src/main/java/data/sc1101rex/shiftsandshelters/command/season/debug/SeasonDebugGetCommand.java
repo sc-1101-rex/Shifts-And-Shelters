@@ -1,8 +1,10 @@
 package data.sc1101rex.shiftsandshelters.command.season.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
+import data.sc1101rex.shiftsandshelters.math.humidity.HumidityMath;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
+import data.sc1101rex.shiftsandshelters.math.temperature.TemperatureMath;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -36,28 +38,28 @@ public class SeasonDebugGetCommand
 
     private static int getTemperature(final ServerPlayer player)
     {
-        double temperature = SeasonMath.computeTemperatureAtPlayer(player);
+        double temperature = TemperatureMath.seasonalTempAtPlayer(player);
 
         player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Temperature",
-                String.format("%.3f", SeasonMath.convertToCelsius(temperature))));
+                String.format("%.3f", TemperatureMath.toC(temperature))));
         return 1;
     }
 
     private static int getHumidity(final ServerPlayer player)
     {
-        double humidity = SeasonMath.computeHumidityAtPlayer(player);
+        double humidity = HumidityMath.seasonalHumidityAtPlayer(player);
 
         player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Humidity",
-                String.format("%.3f", SeasonMath.convertToHumidityPercent(humidity))));
+                String.format("%.3f", HumidityMath.toPercent(humidity))));
         return 1;
     }
 
     private static int getLatitude(final ServerPlayer player)
     {
         double playerZ = player.getZ();
-        double playerLat = SeasonMath.computeLat(playerZ, 0D);
+        double playerLat = SeasonMath.zToLatitude(playerZ, 0D);
 
         player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Latitude",
@@ -67,7 +69,7 @@ public class SeasonDebugGetCommand
 
     private static int getCurrentYearProgress(final ServerPlayer player)
     {
-        double currentYearProgress = WorldSeasonManager.getCurrentYearProgress();
+        double currentYearProgress = SeasonManager.currentProgress();
 
         player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Current Year Progress",

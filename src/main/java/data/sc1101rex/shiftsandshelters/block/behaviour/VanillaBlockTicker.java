@@ -8,47 +8,46 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-public final class RandomTickDispatcher
+public final class VanillaBlockTicker
 {
     private static final Dryable VANILLA_DRYABLE = new Dryable() {};
     private static final Soakable VANILLA_SOAKABLE = new Soakable() {};
     private static final Meltable VANILLA_MELTABLE = new Meltable() {};
 
-    private RandomTickDispatcher()
+    private VanillaBlockTicker()
     {
-        throw new UnsupportedOperationException("You may not instantiate RandomTickDispatcher as an object!");
+        throw new UnsupportedOperationException("You may not instantiate VanillaBlockTicker as an object!");
     }
 
 
-    public static void bulkTick(BlockState state,
-                                ServerLevel level,
-                                BlockPos pos,
-                                RandomSource random)
+    public static void tick(BlockState state,
+                            ServerLevel level,
+                            BlockPos pos,
+                            RandomSource random)
     {
-        if (state.is(ModBlockTags.DRYABLE) && VANILLA_DRYABLE.attemptDry(level, pos, random))
+        if (state.is(ModBlockTags.DRYABLE) && VANILLA_DRYABLE.canDry(level, pos, random))
         {
-            dryThisBlock(state, level, pos, random);
+            dry(state, level, pos, random);
             return;
         }
 
-        if (state.is(ModBlockTags.SOAKABLE) && VANILLA_SOAKABLE.attemptSoak(level, pos, random))
+        if (state.is(ModBlockTags.SOAKABLE) && VANILLA_SOAKABLE.canSoak(level, pos, random))
         {
-            soakThisBlock(state, level, pos, random);
+            soak(state, level, pos, random);
             return;
         }
 
-        if (state.is(ModBlockTags.MELTABLE) && VANILLA_MELTABLE.attemptMelt(level, pos, random))
+        if (state.is(ModBlockTags.MELTABLE) && VANILLA_MELTABLE.canMelt(level, pos, random))
         {
-            meltThisBlock(state, level, pos, random);
+            melt(state, level, pos, random);
         }
     }
 
-    public static void dryThisBlock(BlockState state,
-                                    ServerLevel level,
-                                    BlockPos pos,
-                                    RandomSource random)
+    public static void dry(BlockState state,
+                           ServerLevel level,
+                           BlockPos pos,
+                           RandomSource random)
     {
         // 15% of becoming dirt
         if (state.is(Blocks.MUD) && random.nextDouble() < 0.15D)
@@ -57,10 +56,10 @@ public final class RandomTickDispatcher
         }
     }
 
-    public static void soakThisBlock(BlockState state,
-                                     ServerLevel level,
-                                     BlockPos pos,
-                                     RandomSource random)
+    public static void soak(BlockState state,
+                            ServerLevel level,
+                            BlockPos pos,
+                            RandomSource random)
     {
         if (state.getBlock() instanceof SoilBlock soil)
         {
@@ -68,16 +67,16 @@ public final class RandomTickDispatcher
             return;
         }
 
-        BlockState candidateSoilState = SoilBlock.updateDistance(
+        BlockState candidateSoil = SoilBlock.updateDistance(
                 ModBlocks.SOIL.defaultBlockState().setValue(SoilBlock.WET, true),
                 level,
                 pos);
 
         // 5% chance of becoming Soil if connected to a local Log
-        if (candidateSoilState.getValue(SoilBlock.DISTANCE) < SoilBlock.MAX_DISTANCE_FROM_A_LOG
+        if (candidateSoil.getValue(SoilBlock.DISTANCE) < SoilBlock.MAX_DISTANCE_FROM_A_LOG
                 && random.nextDouble() < 0.05D)
         {
-            VANILLA_SOAKABLE.soak(level, pos, candidateSoilState);
+            VANILLA_SOAKABLE.soak(level, pos, candidateSoil);
             return;
         }
 
@@ -93,10 +92,10 @@ public final class RandomTickDispatcher
         }
     }
 
-    public static void meltThisBlock(BlockState state,
-                                     ServerLevel level,
-                                     BlockPos pos,
-                                     RandomSource random)
+    public static void melt(BlockState state,
+                            ServerLevel level,
+                            BlockPos pos,
+                            RandomSource random)
     {
         BlockState belowState = level.getBlockState(pos.below());
 
@@ -106,7 +105,7 @@ public final class RandomTickDispatcher
 
             if (belowState.is(ModBlockTags.SOAKABLE))
             {
-                soakThisBlock(belowState, level, pos.below(), random);
+                soak(belowState, level, pos.below(), random);
             }
 
             return;
@@ -116,7 +115,7 @@ public final class RandomTickDispatcher
 
         if (belowState.is(ModBlockTags.SOAKABLE))
         {
-            soakThisBlock(belowState, level, pos.below(), random);
+            soak(belowState, level, pos.below(), random);
         }
     }
 }

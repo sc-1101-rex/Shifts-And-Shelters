@@ -1,6 +1,6 @@
 package data.sc1101rex.shiftsandshelters.mixin.client.renderer.fog.environment;
 
-import data.sc1101rex.shiftsandshelters.world.storm.StormIntensityEnum;
+import data.sc1101rex.shiftsandshelters.world.storm.Storm;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -18,10 +18,10 @@ public abstract class AtmosphericFogEnvironmentMixin
 {
     @Unique
     private static final float shiftsandshelters$MIN_INTENSITY =
-            (float) StormIntensityEnum.CLEAR.getMinIntensity();
+            (float) Storm.Intensity.CLEAR.minIntensity();
 
     @Unique
-    private static final float shiftsandshelters$MAX_INTENSITY = (float) StormIntensityEnum.DOWNPOUR.getMaxIntensity();
+    private static final float shiftsandshelters$MAX_INTENSITY = (float) Storm.Intensity.DOWNPOUR.maxIntensity();
 
     @Unique
     private static final float shiftsandshelters$MIN_VIEW_BECOMES_TRANSLUCENT = 1.0F;

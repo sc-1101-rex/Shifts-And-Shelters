@@ -1,6 +1,6 @@
 package data.sc1101rex.shiftsandshelters.mixin.world.level.block.state;
 
-import data.sc1101rex.shiftsandshelters.block.behaviour.RandomTickDispatcher;
+import data.sc1101rex.shiftsandshelters.block.behaviour.VanillaBlockTicker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -36,6 +36,6 @@ public abstract class BlockBehaviourMixin
                                  RandomSource random,
                                  CallbackInfo ci)
     {
-        RandomTickDispatcher.bulkTick(state, level, pos, random);
+        VanillaBlockTicker.tick(state, level, pos, random);
     }
 }

@@ -1,8 +1,10 @@
 package data.sc1101rex.shiftsandshelters.world.storm;
 
 import data.sc1101rex.shiftsandshelters.data.StormSavedData;
+import data.sc1101rex.shiftsandshelters.math.humidity.HumidityMath;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
 import data.sc1101rex.shiftsandshelters.math.storm.StormMath;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -19,7 +21,7 @@ public class WorldStormManager
 {
     private static final Random STORM_RAND = new Random();
 
-    private static final List<StormCell> ACTIVE_STORM_CELLS = new ArrayList<>();
+    private static final List<Storm> ACTIVE_STORM_CELLS = new ArrayList<>();
     private static final Map<UUID, Float> LAST_INTENSITY_SENT_TO_PLAYERS = new HashMap<>();
 
     private static final int REFRESH_INTERVAL_TICKS = 20;
@@ -35,20 +37,20 @@ public class WorldStormManager
 
     private static StormSavedData activeSavedData;
 
-    public static void addStormCell(StormCell stormCell)
+    public static void add(Storm storm)
     {
-        ACTIVE_STORM_CELLS.add(stormCell);
+        ACTIVE_STORM_CELLS.add(storm);
         markDirty();
     }
 
-    public static void wipeStormCells()
+    public static void wipe()
     {
         ACTIVE_STORM_CELLS.clear();
         LAST_INTENSITY_SENT_TO_PLAYERS.clear();
         markDirty();
     }
 
-    public static void spawnStormCell(ServerLevel serverLevel)
+    public static void spawn(ServerLevel serverLevel)
     {
         if (serverLevel.getServer().getTickCount() % SPAWN_INTERVAL_TICKS != 0)
         {
@@ -62,8 +64,8 @@ public class WorldStormManager
         }
 
         double angle = STORM_RAND.nextDouble(2D * Math.PI);
-        double maxPossibleRadius = StormTypeEnum.MARITIME.getMaxRadius()
-                * Math.max(1.0D, SeasonMath.getCurrentSeason().getStormRadiusMultiplier());
+        double maxPossibleRadius = Storm.Type.MARITIME.maxRadius()
+                * Math.max(1.0D, SeasonManager.currentSeason().stormRadiusMultiplier());
         double offsetDistance = maxPossibleRadius + STORM_RAND.nextDouble(120D) + 100D;
 
         // Assume facing north = 0 rads, negate offsetZ as positive Z is south
@@ -93,13 +95,13 @@ public class WorldStormManager
             return;
         }
 
-        StormTypeEnum stormType = isMaritime && !isMountainous ? StormTypeEnum.MARITIME : StormTypeEnum.OROGRAPHIC;
-        double latitude = SeasonMath.computeLat(candidateZ, 0D);
-        double humidityAtCandidate = SeasonMath.computeBaseHumidityAtLat(latitude);
+        Storm.Type stormType = isMaritime && !isMountainous ? Storm.Type.MARITIME : Storm.Type.OROGRAPHIC;
+        double latitude = SeasonMath.zToLatitude(candidateZ, 0D);
+        double humidityAtCandidate = HumidityMath.humidityAtLat(latitude);
 
         double humidityThreshold = Math.clamp(IDEAL_HUMIDITY_THRESHOLD
-                        + SeasonMath.getCurrentSeason().getStormIdealHumidityVariance()
-                        + SeasonMath.getCurrentSeasonPhase().getStormIdealHumidityVariance(),
+                        + SeasonManager.currentSeason().stormHumidityVariance()
+                        + SeasonManager.currentPhase().stormHumidityVariance(),
                 SeasonMath.NORMALIZED_MIN, SeasonMath.NORMALIZED_MAX);
 
         // Will never return if humidityThreshold is -1;
@@ -116,9 +118,9 @@ public class WorldStormManager
             stormIntensityValue += STORM_RAND.nextDouble(StormMath.STORM_CELL_MAX_INTENSITY * 0.25D);
         }
 
-        StormIntensityEnum stormIntensity = StormMath.classifyIntensity(stormIntensityValue);
+        Storm.Intensity stormIntensity = StormMath.classifyIntensity(stormIntensityValue);
 
-        if (stormIntensity == StormIntensityEnum.CLEAR)
+        if (stormIntensity == Storm.Intensity.CLEAR)
         {
             return;
         }
@@ -127,34 +129,34 @@ public class WorldStormManager
         double dz = anchorPlayer.getZ() - candidateZ;
         double distance = Math.hypot(dx, dz);
         double speed = (STORM_RAND.nextDouble(STORM_SPEED_VARIANCE) + STORM_SPEED_THRESHOLD)
-                * SeasonMath.getCurrentSeason().getStormSpeedMultiplier();
+                * SeasonManager.currentSeason().stormSpeedMultiplier();
         double velocityX = (dx / distance) * speed;
         double velocityZ = (dz / distance) * speed;
 
         // Spawn Storm Cell
-        addStormCell(new StormCell.Builder()
+        add(new Storm.Builder()
                 .type(stormType)
                 .intensity(stormIntensity)
-                .position(candidateX, candidateZ)
-                .velocity(velocityX, velocityZ)
-                .applyRadiusMultiplier(SeasonMath.getCurrentSeason().getStormRadiusMultiplier())
+                .pos(candidateX, candidateZ)
+                .vel(velocityX, velocityZ)
+                .applyRadiusMultiplier(SeasonManager.currentSeason().stormRadiusMultiplier())
                 .build());
     }
 
-    public static void updateStormCells(ServerLevel serverLevel, long deltaTicks)
+    public static void update(ServerLevel serverLevel, long deltaTicks)
     {
         if (ACTIVE_STORM_CELLS.isEmpty())
         {
             return;
         }
 
-        for (StormCell stormCell : ACTIVE_STORM_CELLS)
+        for (Storm storm : ACTIVE_STORM_CELLS)
         {
-            StormMath.moveStormCell(stormCell, deltaTicks);
+            StormMath.move(storm, deltaTicks);
 
-            BlockPos stormCentre = BlockPos.containing(stormCell.getPositionX(),
+            BlockPos stormCentre = BlockPos.containing(storm.posX(),
                     serverLevel.getSeaLevel(),
-                    stormCell.getPositionZ());
+                    storm.posZ());
 
             boolean isOverMountain = false;
 
@@ -163,26 +165,26 @@ public class WorldStormManager
                 isOverMountain = serverLevel.getBiome(stormCentre).is(BiomeTags.IS_MOUNTAIN);
             }
 
-            StormMath.decayStormCell(stormCell, isOverMountain, deltaTicks);
+            StormMath.decay(storm, isOverMountain, deltaTicks);
         }
-        ACTIVE_STORM_CELLS.removeIf(StormCell::isDissipated);
+        ACTIVE_STORM_CELLS.removeIf(Storm::dissipated);
         markDirty();
     }
 
-    public static double getStormIntensityAt(double positionX, double positionZ)
+    public static double stormIntensityAt(double positionX, double positionZ)
     {
         double maxIntensity = StormMath.STORM_CELL_MIN_INTENSITY;
 
-        for (StormCell stormCell : ACTIVE_STORM_CELLS)
+        for (Storm storm : ACTIVE_STORM_CELLS)
         {
-            double intensity = StormMath.computeStormIntensityAtPosition(positionX, positionZ, stormCell);
+            double intensity = StormMath.intensityAt(positionX, positionZ, storm);
             maxIntensity = StormMath.fuseIntensities(maxIntensity, intensity);
         }
 
         return maxIntensity;
     }
 
-    public static void updateStormOnClient(ServerLevel serverLevel)
+    public static void updateClient(ServerLevel serverLevel)
     {
         if (serverLevel.getServer().getTickCount() % REFRESH_INTERVAL_TICKS != 0)
         {
@@ -191,7 +193,7 @@ public class WorldStormManager
 
         for (ServerPlayer player : serverLevel.players())
         {
-            float currentIntensity = (float) getStormIntensityAt(player.getX(), player.getZ());
+            float currentIntensity = (float) stormIntensityAt(player.getX(), player.getZ());
             float lastIntensity = LAST_INTENSITY_SENT_TO_PLAYERS.getOrDefault(player.getUUID(), -1.0F);
 
             boolean significantIntensityChange = Math.abs(currentIntensity - lastIntensity) >= MIN_RAIN_LEVEL_CHANGE;
@@ -203,7 +205,7 @@ public class WorldStormManager
                 player.connection.send(new ClientboundGameEventPacket(ClientboundGameEventPacket.RAIN_LEVEL_CHANGE,
                         currentIntensity));
 
-                float thunderLevel = StormMath.computeThunderLevel(currentIntensity);
+                float thunderLevel = StormMath.thunderLevel(currentIntensity);
                 player.connection.send(
                         new ClientboundGameEventPacket(ClientboundGameEventPacket.THUNDER_LEVEL_CHANGE,
                                 thunderLevel));
@@ -211,10 +213,10 @@ public class WorldStormManager
         }
     }
 
-    public static void loadFromServer(MinecraftServer server)
+    public static void load(MinecraftServer server)
     {
         activeSavedData = null;
-        wipeStormCells();
+        wipe();
         activeSavedData = server.getDataStorage().computeIfAbsent(StormSavedData.TYPE);
         ACTIVE_STORM_CELLS.addAll(activeSavedData.getActiveStormCells());
     }
@@ -233,7 +235,7 @@ public class WorldStormManager
         }
     }
 
-    public static List<StormCell> getActiveStormCells()
+    public static List<Storm> activeStormCells()
     {
         return ACTIVE_STORM_CELLS;
     }

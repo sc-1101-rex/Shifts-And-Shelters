@@ -1,8 +1,6 @@
 package data.sc1101rex.shiftsandshelters.mixin.server;
 
-import data.sc1101rex.shiftsandshelters.world.storm.StormCell;
-import data.sc1101rex.shiftsandshelters.world.storm.StormIntensityEnum;
-import data.sc1101rex.shiftsandshelters.world.storm.StormTypeEnum;
+import data.sc1101rex.shiftsandshelters.world.storm.Storm;
 import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
@@ -32,25 +30,25 @@ public class MinecraftServerMixin
         // /weather clear
         if (!raining && !thundering)
         {
-            WorldStormManager.wipeStormCells();
+            WorldStormManager.wipe();
             ci.cancel();
             return;
         }
 
-        StormIntensityEnum stormCellIntensity = thundering ? StormIntensityEnum.DOWNPOUR : StormIntensityEnum.RAIN;
+        Storm.Intensity stormCellIntensity = thundering ? Storm.Intensity.DOWNPOUR : Storm.Intensity.RAIN;
 
         BlockPos position = !serverPlayers.isEmpty()
                 ? serverPlayers.getFirst().blockPosition()
                 : overworld.getRespawnData().pos();
 
-        StormCell stormCell = new StormCell.Builder()
-                .type(StormTypeEnum.OROGRAPHIC)
+        Storm storm = new Storm.Builder()
+                .type(Storm.Type.OROGRAPHIC)
                 .intensity(stormCellIntensity)
-                .position(position.getX(), position.getZ())
-                .velocity(0.1D, 0.1D)
+                .pos(position.getX(), position.getZ())
+                .vel(0.1D, 0.1D)
                 .build();
 
-        WorldStormManager.addStormCell(stormCell);
+        WorldStormManager.add(storm);
         ci.cancel();
     }
 }

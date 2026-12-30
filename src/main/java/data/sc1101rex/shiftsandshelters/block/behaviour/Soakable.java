@@ -13,16 +13,16 @@ public interface Soakable
 {
     double SOAK_CHANCE = 0.25D;
 
-    default boolean attemptSoak(ServerLevel level,
-                                BlockPos pos,
-                                RandomSource random)
+    default boolean canSoak(ServerLevel level,
+                            BlockPos pos,
+                            RandomSource random)
     {
         // If we "chose" to soak this attempt
         // If we are locally raining
         // or If some kind of fluid is above us
         // or If snow or ice just melted
         return random.nextDouble() < SOAK_CHANCE
-                && (WorldStormManager.getStormIntensityAt(pos.getX(), pos.getZ()) > 0.0D
+                && (WorldStormManager.stormIntensityAt(pos.getX(), pos.getZ()) > 0.0D
                 || !level.getFluidState(pos.above()).isEmpty());
     }
 
