@@ -1,6 +1,6 @@
 package data.sc1101rex.shiftsandshelters.block.behaviour;
 
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -22,7 +22,7 @@ public interface Dryable
         // If we can see daylight
         // If no fluid is above us
         return random.nextDouble() < DRY_CHANCE
-                && WorldStormManager.stormIntensityAt(pos.getX(), pos.getZ()) <= 0.0D
+                && StormManager.stormIntensityAt(pos.getX(), pos.getZ()) <= 0.0D
                 && level.canSeeSky(pos.above())
                 && level.getFluidState(pos.above()).isEmpty();
     }

@@ -2,7 +2,7 @@ package data.sc1101rex.shiftsandshelters.mixin.world.level;
 
 import data.sc1101rex.shiftsandshelters.math.storm.StormMath;
 import data.sc1101rex.shiftsandshelters.world.storm.Storm;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -26,7 +26,7 @@ public abstract class LevelMixin
             return;
         }
 
-        double intensity = WorldStormManager.stormIntensityAt(pos.getX(), pos.getZ());
+        double intensity = StormManager.stormIntensityAt(pos.getX(), pos.getZ());
         if (StormMath.classifyIntensity(intensity) == Storm.Intensity.CLEAR
                 || !level.canSeeSky(pos)
                 || level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos).getY() > pos.getY())

@@ -1,7 +1,7 @@
 package data.sc1101rex.shiftsandshelters.mixin.server;
 
 import data.sc1101rex.shiftsandshelters.world.storm.Storm;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +30,7 @@ public class MinecraftServerMixin
         // /weather clear
         if (!raining && !thundering)
         {
-            WorldStormManager.wipe();
+            StormManager.wipe();
             ci.cancel();
             return;
         }
@@ -48,7 +48,7 @@ public class MinecraftServerMixin
                 .vel(0.1D, 0.1D)
                 .build();
 
-        WorldStormManager.add(storm);
+        StormManager.add(storm);
         ci.cancel();
     }
 }

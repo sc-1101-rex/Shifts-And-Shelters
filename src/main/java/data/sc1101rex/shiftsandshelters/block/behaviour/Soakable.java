@@ -1,6 +1,6 @@
 package data.sc1101rex.shiftsandshelters.block.behaviour;
 
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -22,7 +22,7 @@ public interface Soakable
         // or If some kind of fluid is above us
         // or If snow or ice just melted
         return random.nextDouble() < SOAK_CHANCE
-                && (WorldStormManager.stormIntensityAt(pos.getX(), pos.getZ()) > 0.0D
+                && (StormManager.stormIntensityAt(pos.getX(), pos.getZ()) > 0.0D
                 || !level.getFluidState(pos.above()).isEmpty());
     }
 

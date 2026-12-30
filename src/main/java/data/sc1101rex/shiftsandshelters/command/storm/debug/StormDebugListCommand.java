@@ -3,7 +3,7 @@ package data.sc1101rex.shiftsandshelters.command.storm.debug;
 import com.mojang.brigadier.CommandDispatcher;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import data.sc1101rex.shiftsandshelters.world.storm.Storm;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -32,7 +32,7 @@ public class StormDebugListCommand
 
     private static int listActiveStormCells(final ServerPlayer player)
     {
-        List<Storm> activeStorms = WorldStormManager.activeStormCells();
+        List<Storm> activeStorms = StormManager.activeStormCells();
         player.sendSystemMessage(SystemMessageFormatting.debugStormMsg("Active Storm Cells",
                 String.valueOf(activeStorms.size())));
 

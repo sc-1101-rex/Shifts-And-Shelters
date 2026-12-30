@@ -1,6 +1,6 @@
 package data.sc1101rex.shiftsandshelters.mixin.server.level;
 
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,8 +20,8 @@ public abstract class ServerLevelMixin
             return;
         }
 
-        WorldStormManager.spawn(serverLevel);
-        WorldStormManager.updateClient(serverLevel);
+        StormManager.spawn(serverLevel);
+        StormManager.updateClient(serverLevel);
         ci.cancel();
     }
 }

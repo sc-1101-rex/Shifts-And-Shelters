@@ -7,6 +7,7 @@ import data.sc1101rex.shiftsandshelters.world.season.Season;
 import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SeasonInfoDisplay;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
+import data.sc1101rex.shiftsandshelters.world.temperature.TemperatureManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -85,7 +86,7 @@ public class SeasonCommand
         String status = toggled ? "On" : "Off";
         if (toggled)
         {
-            double temperature = TemperatureMath.seasonalTempAtPlayer(player);
+            double temperature = TemperatureManager.tempInCAtPlayer(player);
             double humidity = HumidityMath.seasonalHumidityAtPlayer(player);
 
             Season currentSeason = SeasonManager.currentSeason();

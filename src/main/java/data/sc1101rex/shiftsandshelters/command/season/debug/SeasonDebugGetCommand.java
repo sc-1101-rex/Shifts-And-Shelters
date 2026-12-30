@@ -6,6 +6,7 @@ import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
 import data.sc1101rex.shiftsandshelters.math.temperature.TemperatureMath;
 import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
+import data.sc1101rex.shiftsandshelters.world.temperature.TemperatureManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -38,11 +39,11 @@ public class SeasonDebugGetCommand
 
     private static int getTemperature(final ServerPlayer player)
     {
-        double temperature = TemperatureMath.seasonalTempAtPlayer(player);
+        double temperature = TemperatureManager.tempInCAtPlayer(player);
 
         player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Temperature",
-                String.format("%.3f", TemperatureMath.toC(temperature))));
+                String.format("%.3f", temperature)));
         return 1;
     }
 

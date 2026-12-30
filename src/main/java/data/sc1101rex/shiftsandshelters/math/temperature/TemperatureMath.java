@@ -1,5 +1,6 @@
 package data.sc1101rex.shiftsandshelters.math.temperature;
 
+import data.sc1101rex.shiftsandshelters.math.general.GeneralMath;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
 import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,6 +16,10 @@ public final class TemperatureMath
 
     private static final double C_TO_F_RATIO = 9.0D / 5.0D;
     private static final double C_TO_F_OFFSET = 32;
+
+    private static final double THAW_MAX_IN_C = 2.5D;
+    private static final double THAW_MIDPOINT = 8.0D;
+    private static final double THAW_STEEPNESS = 4.0D / 9.0D;
 
     private TemperatureMath()
     {
@@ -47,6 +52,24 @@ public final class TemperatureMath
         return seasonalTempAtLat(
                 baseTemperature,
                 playerLat);
+    }
+
+    public static double thawCoolingInC(int wetSoilCount)
+    {
+        if (wetSoilCount <= 0)
+        {
+            return 0.0D;
+        }
+
+        double zero = GeneralMath.logistic(1.0D,
+                0.0D,
+                THAW_MIDPOINT,
+                THAW_STEEPNESS);
+        double raw = GeneralMath.logistic(1.0D,
+                wetSoilCount,
+                THAW_MIDPOINT,
+                THAW_STEEPNESS);
+        return THAW_MAX_IN_C * ((raw - zero) / (1 - zero));
     }
 
     public static double toC(double temperature)

@@ -1,5 +1,6 @@
 package data.sc1101rex.shiftsandshelters.math.storm;
 
+import data.sc1101rex.shiftsandshelters.math.general.GeneralMath;
 import data.sc1101rex.shiftsandshelters.world.storm.Storm;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -31,7 +32,7 @@ public final class StormMath
         double stormX = storm.posX();
         double stormZ = storm.posZ();
 
-        return dist(posX, posZ, stormX, stormZ);
+        return GeneralMath.dist(posX, posZ, stormX, stormZ);
     }
 
     public static double intensityAtPlayer(final ServerPlayer player,
@@ -111,14 +112,6 @@ public final class StormMath
         }
 
         storm.setIntensity(change);
-    }
-
-    public static double dist(double x1,
-                                  double z1,
-                                  double x2,
-                                  double z2)
-    {
-        return Math.hypot(x1 - x2, z1 - z2);
     }
 
     public static double radialFalloff(double dist,

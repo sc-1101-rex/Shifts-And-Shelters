@@ -19,7 +19,7 @@
 ### v0.2.0 — 2D Regional Storm System (Milestones 6–7)
 - **[Milestone 6] 2D Regional Storm Cells & Vanilla Weather Hijack:**
     - `Type` (`MARITIME`, `OROGRAPHIC`), `Intensity` (`CLEAR`, `DRIZZLE`, `RAIN`, `DOWNPOUR`), `Storm` (`Builder` + `Codec`), and stateless `StormMath`.
-    - `WorldStormManager` with unloaded biome lookups (`ServerLevel#getUncachedBiome`), two-tier latitude humidity filtering (`IDEAL_HUMIDITY_THRESHOLD` & `BOOSTER_HUMIDITY_THRESHOLD`), movement/mountain decay, `StormSavedData` persistence, and per-player `RAIN_LEVEL_CHANGE` + `THUNDER_LEVEL_CHANGE` packet sync.
+    - `StormManager` with unloaded biome lookups (`ServerLevel#getUncachedBiome`), two-tier latitude humidity filtering (`IDEAL_HUMIDITY_THRESHOLD` & `BOOSTER_HUMIDITY_THRESHOLD`), movement/mountain decay, `StormSavedData` persistence, and per-player `RAIN_LEVEL_CHANGE` + `THUNDER_LEVEL_CHANGE` packet sync.
 - **[Milestone 7] Seasonal Storm Dynamics, `/stormdebug` & Downpour Atmosphere:**
     - **Seasonal & Phasal Storm Modifiers:** Added `stormRadiusMultiplier`, `stormSpeedMultiplier`, and `stormIdealHumidityVariance` to `Season` + `Phase`, wired into `WorldStormManager#spawnStormCell`.
     - **`/stormdebug` Command Suite:** Built reusable 26.4 `SerializableArgument` types (`StormTypeArgument`, `StormIntensityArgument` registered in `BuiltInRegistries.COMMAND_ARGUMENT_TYPE`) powering `/stormdebug list`, `/stormdebug spawn <type> <intensity>`, and `/stormdebug clear`.
@@ -43,11 +43,11 @@
     - Balanced terrain loop: melting snow soaks blocks underneath; rooted `POTENTIAL_ECOSYSTEM` (`distance < 7`) becomes `Soil` (`WET = true`), unrooted `GRASS_BLOCK` stays turf-stabilized, unrooted bare `DIRT` has a low chance to become `Blocks.MUD`, and exposed `Blocks.MUD` dries back into `Blocks.DIRT`.
 
 ### Immediate Next Steps to Finish Milestone 8
-1. **Local Cooling Around Thawing/Wet Soil (`WorldTemperatureManager`):**
+1. **Local Cooling Around Thawing/Wet Soil (`TemperatureManager`):**
     - Add `SeasonMath.computeThawingCooling(int wetSoilCount)` (pure math) and `WorldTemperatureManager.getCelsiusTemperatureAt(ServerLevel level, BlockPos pos)` counting nearby wet `Soil` blocks in a `3×2×3` box.
-    - Route both `SeasonInfoDisplay` (HUD) and `RandomTickDispatcher#meltThisBlock` through `WorldTemperatureManager` so wet/thawing soil slightly cools the local air and naturally slows runaway snowmelt.
+    - Route both `SeasonInfoDisplay` (HUD) and `RandomTickDispatcher#meltThisBlock` through `TemperatureManager` so wet/thawing soil slightly cools the local air and naturally slows runaway snowmelt.
 2. **Afternoon Frontal Showers:**
-    - Add short, brisk afternoon `RAIN` cells in `WorldStormManager` during `SeasonEnum.SPRING` to soak exposed `SOAKABLE` blocks across the landscape.
+    - Add short, brisk afternoon `RAIN` cells in `StormManager` during `SeasonEnum.SPRING` to soak exposed `SOAKABLE` blocks across the landscape.
 
 ---
 
@@ -60,7 +60,7 @@
     - Split `TemperatureMath` and `HumidityMath` out of `SeasonMath` (keeping `SeasonMath` strictly for calendar/orbital/latitude math).
     - Migrate remaining manual tag JSONs (`potential_ecosystem`, `meltable_snow`, `dryable`, `soakable`) into DataGen (`ModBlockTagProvider`).
     - Sweep magic numbers into named constants and prune unused helper overloads.
-    - Expand `COOLING_BLOCKS` tag (water, snow, ice) and hook biome/elevation offsets + `LightLayer.BLOCK` radiative heat into `WorldTemperatureManager` (so Ice Spikes stay frozen and torches/campfires melt snow via thermal heat rather than light level).
+    - Expand `COOLING_BLOCKS` tag (water, snow, ice) and hook biome/elevation offsets + `LightLayer.BLOCK` radiative heat into `TemperatureManager` (so Ice Spikes stay frozen and torches/campfires melt snow via thermal heat rather than light level).
 - **[Milestone 11–12] v0.4.0 — Summer: Heatwaves, Convective Storms & Droughts:**
     - High Summer temperatures, faster soil drying, arid drought spells, heat/hydration exhaustion without shade/water, deep-green Summer foliage, and slow-moving localized convective downpours.
 - **[Milestone 13–14] v0.5.0 — Autumn: Harvest, Foliage Shift & Early Frost:**

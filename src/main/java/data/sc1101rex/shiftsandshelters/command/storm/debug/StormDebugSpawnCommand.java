@@ -5,7 +5,7 @@ import data.sc1101rex.shiftsandshelters.command.storm.argument.StormIntensityArg
 import data.sc1101rex.shiftsandshelters.command.storm.argument.StormTypeArgument;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
 import data.sc1101rex.shiftsandshelters.world.storm.Storm;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -45,7 +45,7 @@ public class StormDebugSpawnCommand
                 .vel(0.01D, 0.01D)
                 .build();
 
-        WorldStormManager.add(toSpawn);
+        StormManager.add(toSpawn);
         player.sendSystemMessage(SystemMessageFormatting.debugStormMsg("New Storm Cell",
                 "Spawned a new storm cell of type " + type.casedName()
                         + " and intensity " + intensity.casedName() + "!"));

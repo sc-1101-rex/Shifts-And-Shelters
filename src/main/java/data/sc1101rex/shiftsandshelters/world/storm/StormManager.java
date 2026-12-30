@@ -17,7 +17,7 @@ import net.minecraft.world.level.biome.Biome;
 
 import java.util.*;
 
-public class WorldStormManager
+public class StormManager
 {
     private static final Random STORM_RAND = new Random();
 

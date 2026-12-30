@@ -55,7 +55,7 @@ public final class SystemMessageFormatting
                         ChatFormatting.GOLD,
                         ChatFormatting.BOLD),
                 SystemMessageFormatting.buildLiteralComponent(
-                        String.format("%.1f", TemperatureMath.toC(temperature)),
+                        String.format("%.1f", temperature),
                         ChatFormatting.GRAY,
                         ChatFormatting.ITALIC),
                 SystemMessageFormatting.buildLiteralComponent(" °C | Humidity: ",

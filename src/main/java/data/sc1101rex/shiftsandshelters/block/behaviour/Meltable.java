@@ -2,6 +2,7 @@ package data.sc1101rex.shiftsandshelters.block.behaviour;
 
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
 import data.sc1101rex.shiftsandshelters.math.temperature.TemperatureMath;
+import data.sc1101rex.shiftsandshelters.world.temperature.TemperatureManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -18,10 +19,7 @@ public interface Meltable
                             BlockPos pos,
                             RandomSource random)
     {
-        double lat = SeasonMath.zToLatitude(pos.getZ(), 0D);
-        double temp = TemperatureMath.tempAtLat(lat);
-        double seasonalTemp = TemperatureMath.seasonalTempAtLat(temp, lat);
-        double tempInCelsius = TemperatureMath.toC(seasonalTemp);
+        double tempInCelsius = TemperatureManager.tempInCAt(level, pos);
 
         return random.nextDouble() < MELT_CHANCE && tempInCelsius >= 0.0D;
     }

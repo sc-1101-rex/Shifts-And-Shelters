@@ -2,7 +2,7 @@ package data.sc1101rex.shiftsandshelters.mixin.server.clock;
 
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
 import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
@@ -107,7 +107,7 @@ public abstract class ServerClockManagerMixin
         if (delta > 0L)
         {
             SeasonManager.move(SeasonMath.ticksToYear(delta));
-            WorldStormManager.update(this.server.overworld(), delta);
+            StormManager.update(this.server.overworld(), delta);
         }
     }
 
