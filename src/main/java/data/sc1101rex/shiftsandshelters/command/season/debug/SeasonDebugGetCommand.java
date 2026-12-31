@@ -10,9 +10,14 @@ import data.sc1101rex.shiftsandshelters.world.temperature.TemperatureManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.clock.WorldClock;
+import net.minecraft.world.clock.WorldClocks;
 
 public class SeasonDebugGetCommand
 {
@@ -34,7 +39,10 @@ public class SeasonDebugGetCommand
                                 .then(Commands.literal("latitude").executes(c ->
                                         getLatitude(c.getSource().getPlayerOrException())))
                                 .then(Commands.literal("progress").executes(c ->
-                                        getCurrentYearProgress(c.getSource().getPlayerOrException())))));
+                                        getCurrentYearProgress(c.getSource().getPlayerOrException())))
+                                .then(Commands.literal("timesynced").executes(c ->
+                                        isTimeSynchronized(c.getSource().getPlayerOrException(),
+                                                c.getSource().getServer())))));
     }
 
     private static int getTemperature(final ServerPlayer player)
@@ -75,6 +83,23 @@ public class SeasonDebugGetCommand
         player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
                 "Current Year Progress",
                 String.format("%.3f", currentYearProgress)));
+        return 1;
+    }
+
+    private static int isTimeSynchronized(final ServerPlayer player,
+                                          final MinecraftServer server)
+    {
+        Holder<WorldClock> overworldClock = server.registryAccess()
+                .lookupOrThrow(Registries.WORLD_CLOCK)
+                .getOrThrow(WorldClocks.OVERWORLD);
+        long tickOfDay = server.clockManager().getInstance(overworldClock).totalTicks() % 24000L;
+        long totalYearTicks = Math.round(SeasonManager.currentProgress() * SeasonMath.TICKS_IN_ONE_YEAR);
+        long tickOfDayFromSeason = Math.floorMod(totalYearTicks, SeasonMath.TICKS_IN_ONE_DAY);
+
+        String isSynced = tickOfDay == tickOfDayFromSeason ? "Yes" : "No";
+
+        player.sendSystemMessage(SystemMessageFormatting.debugSeasonMsg(
+                "Time Synchronized", isSynced));
         return 1;
     }
 }

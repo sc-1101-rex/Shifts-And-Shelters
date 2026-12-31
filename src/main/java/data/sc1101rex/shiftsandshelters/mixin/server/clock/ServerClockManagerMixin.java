@@ -104,7 +104,7 @@ public abstract class ServerClockManagerMixin
         long nowTick = this.getInstance(this.shiftsandshelters$overworldClock).totalTicks();
         long delta = this.shiftsandshelters$computeDelta(nowTick);
 
-        if (delta > 0L)
+        if (delta != 0L)
         {
             SeasonManager.move(SeasonMath.ticksToYear(delta));
             StormManager.update(this.server.overworld(), delta);

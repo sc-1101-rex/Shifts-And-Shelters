@@ -215,7 +215,11 @@ public class Storm
         OROGRAPHIC("Orographic",
                 500D,
                 900D,
-                1.5D);
+                1.5D),
+        SHOWER("Shower",
+                250D,
+                400D,
+                35.D);
 
         private final String casedName;
         private final double minRadius;

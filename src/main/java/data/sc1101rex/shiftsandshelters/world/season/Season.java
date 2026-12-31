@@ -3,37 +3,66 @@ package data.sc1101rex.shiftsandshelters.world.season;
 public enum Season
 {
     SPRING("Spring",
-            1.00D,
-            1.10D,
-            -0.10D),
+            6000L,
+            1200L,
+            10,
+            0.85D,
+            -0.10D,
+            0.50D,
+            0.15D),
     SUMMER("Summer",
-            0.65D,
-            0.70D,
-            0.05D),
+            0L,
+            0L,
+            0,
+            0.0D,
+            0.0D,
+            0.0D,
+            0.0D),
     FALL("Fall",
-            1.10D,
-            1.35D,
-            -0.05D),
+            0L,
+            0L,
+            0,
+            0.0D,
+            0.0D,
+            0.0D,
+            0.0D),
     WINTER("Winter",
-            1.25D,
-            1.30D,
-            0.15D);
+            0L,
+            0L,
+            0,
+            0.0D,
+            0.0D,
+            0.0D,
+            0.0D);
 
     private final String casedName;
 
-    private final double stormRadiusMultiplier;
-    private final double stormSpeedMultiplier;
-    private final double stormHumidityVariance;
+    // Storm attributes
+    private final long minStormSpawnInterval;
+    private final long maxStormSpawnInterval;
+    private final int maxSimultaneousStorms;
+    private final double maxStormIntensity;
+    private final double requiredHumidityToSpawnStorm;
+    private final double requiredHumidityToBoostStorm;
+    private final double stormIntensityBoost;
 
     Season(String casedName,
-           double stormRadiusMultiplier,
-           double stormSpeedMultiplier,
-           double stormHumidityVariance)
+           long minStormSpawnInterval,
+           long maxStormSpawnInterval,
+           int maxSimultaneousStorms,
+           double maxStormIntensity,
+           double requiredHumidityToSpawnStorm,
+           double requiredHumidityToBoostStorm,
+           double stormIntensityBoost)
     {
         this.casedName = casedName;
-        this.stormRadiusMultiplier = stormRadiusMultiplier;
-        this.stormSpeedMultiplier = stormSpeedMultiplier;
-        this.stormHumidityVariance = stormHumidityVariance;
+        this.minStormSpawnInterval = minStormSpawnInterval;
+        this.maxStormSpawnInterval = maxStormSpawnInterval;
+        this.maxSimultaneousStorms = maxSimultaneousStorms;
+        this.maxStormIntensity = maxStormIntensity;
+        this.requiredHumidityToSpawnStorm = requiredHumidityToSpawnStorm;
+        this.requiredHumidityToBoostStorm = requiredHumidityToBoostStorm;
+        this.stormIntensityBoost = stormIntensityBoost;
     }
 
     public String casedName()
@@ -41,44 +70,56 @@ public enum Season
         return this.casedName;
     }
 
-    public double stormRadiusMultiplier()
+    public long minStormSpawnInterval()
     {
-        return this.stormRadiusMultiplier;
+        return this.minStormSpawnInterval;
     }
 
-    public double stormSpeedMultiplier()
+    public long maxStormSpawnInterval()
     {
-        return this.stormSpeedMultiplier;
+        return this.maxStormSpawnInterval;
     }
 
-    public double stormHumidityVariance()
+    public int maxSimultaneousStorms()
     {
-        return this.stormHumidityVariance;
+        return maxSimultaneousStorms;
+    }
+
+    public double maxStormIntensity()
+    {
+        return maxStormIntensity;
+    }
+
+    public double requiredHumidityToSpawnStorm()
+    {
+        return this.requiredHumidityToSpawnStorm;
+    }
+
+    public double requiredHumidityToBoostStorm()
+    {
+        return this.requiredHumidityToBoostStorm;
+    }
+
+    public double stormIntensityBoost()
+    {
+        return this.stormIntensityBoost;
     }
 
     public enum Phase
     {
-        EARLY("Early", 0.10D),
-        LATE("Late", -0.10D);
+        EARLY("Early"),
+        LATE("Late");
 
         private final String casedName;
-        private final double stormHumidityVariance;
 
-        Phase(String casedName,
-              double stormHumidityVariance)
+        Phase(String casedName)
         {
             this.casedName = casedName;
-            this.stormHumidityVariance = stormHumidityVariance;
         }
 
         public String casedName()
         {
             return this.casedName;
-        }
-
-        public double stormHumidityVariance()
-        {
-            return this.stormHumidityVariance;
         }
     }
 }

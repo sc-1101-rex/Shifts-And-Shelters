@@ -14,14 +14,14 @@ public abstract class ServerLevelMixin
     @Inject(method = "advanceWeatherCycle", at = @At("HEAD"), cancellable = true)
     private void advanceWeatherCycleMixin(CallbackInfo ci)
     {
-        ServerLevel serverLevel = (ServerLevel) (Object) this;
-        if (serverLevel.dimension() != Level.OVERWORLD)
+        ServerLevel level = (ServerLevel) (Object) this;
+        if (level.dimension() != Level.OVERWORLD)
         {
             return;
         }
 
-        StormManager.spawn(serverLevel);
-        StormManager.updateClient(serverLevel);
+        StormManager.seasonalSpawn(level);
+        StormManager.updateClient(level);
         ci.cancel();
     }
 }

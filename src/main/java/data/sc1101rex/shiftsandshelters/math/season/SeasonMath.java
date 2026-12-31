@@ -5,10 +5,10 @@ public final class SeasonMath
     private static final double DEFAULT_WAVE_LENGTH = 20000D;
     public static final double BASE_AMPLITUDE_CAP = 0.85D;
 
-    private static final long TICKS_IN_ONE_DAY = 24000L;
+    public static final long TICKS_IN_ONE_DAY = 24000L;
     private static final long TICKS_IN_ONE_WEEK = 7 * TICKS_IN_ONE_DAY;
     private static final long TICKS_IN_ONE_SEASON = 4 * TICKS_IN_ONE_WEEK;
-    private static final long TICKS_IN_ONE_YEAR = 4 * TICKS_IN_ONE_SEASON;
+    public static final long TICKS_IN_ONE_YEAR = 4 * TICKS_IN_ONE_SEASON;
 
     public static final double NORMALIZED_MIN = -1.0D;
     public static final double NORMALIZED_MAX = 1.0D;
@@ -39,5 +39,10 @@ public final class SeasonMath
     public static double ticksToYear(long ticks)
     {
         return (double) ticks / TICKS_IN_ONE_YEAR;
+    }
+
+    public static long yearToTicks(double year)
+    {
+        return (long) (year * TICKS_IN_ONE_YEAR);
     }
 }
