@@ -1,11 +1,8 @@
 package data.sc1101rex.shiftsandshelters.math.storm;
 
-import data.sc1101rex.shiftsandshelters.world.storm.StormCell;
-import data.sc1101rex.shiftsandshelters.world.storm.StormIntensityEnum;
-import data.sc1101rex.shiftsandshelters.world.storm.StormTypeEnum;
+import data.sc1101rex.shiftsandshelters.math.general.GeneralMath;
+import data.sc1101rex.shiftsandshelters.world.storm.Storm;
 import net.minecraft.server.level.ServerPlayer;
-
-import java.util.Locale;
 
 public final class StormMath
 {
@@ -19,48 +16,54 @@ public final class StormMath
         throw new UnsupportedOperationException("You may not instantiate StormMath as an object!");
     }
 
-    public static double computeStormDistanceFromPlayer(final ServerPlayer player, StormCell stormCell)
+    public static double distFromPlayer(final ServerPlayer player,
+                                        Storm storm)
     {
         double playerX = player.getX();
         double playerZ = player.getZ();
 
-        return computeStormDistanceFromPosition(playerX, playerZ, stormCell);
+        return distFrom(playerX, playerZ, storm);
     }
 
-    public static double computeStormDistanceFromPosition(double positionX, double positionZ, StormCell stormCell)
+    public static double distFrom(double posX,
+                                  double posZ,
+                                  Storm storm)
     {
-        double stormX = stormCell.getPositionX();
-        double stormZ = stormCell.getPositionZ();
+        double stormX = storm.posX();
+        double stormZ = storm.posZ();
 
-        return computeDistance(positionX, positionZ, stormX, stormZ);
+        return GeneralMath.dist(posX, posZ, stormX, stormZ);
     }
 
-    public static double computeStormIntensityAtPlayer(final ServerPlayer player, StormCell stormCell)
+    public static double intensityAtPlayer(final ServerPlayer player,
+                                           Storm storm)
     {
         double playerX = player.getX();
         double playerZ = player.getZ();
 
-        return computeStormIntensityAtPosition(playerX, playerZ, stormCell);
+        return intensityAt(playerX, playerZ, storm);
     }
 
-    public static double computeStormIntensityAtPosition(double positionX, double positionZ, StormCell stormCell)
+    public static double intensityAt(double posX,
+                                     double posZ,
+                                     Storm storm)
     {
-        double intensity = stormCell.getIntensity();
-        double distance = computeStormDistanceFromPosition(positionX, positionZ, stormCell);
-        return intensity * computeRadialFalloff(distance, stormCell);
+        double intensity = storm.intensity();
+        double dist = distFrom(posX, posZ, storm);
+        return intensity * radialFalloff(dist, storm);
     }
 
-    public static StormIntensityEnum classifyIntensity(double intensity)
+    public static Storm.Intensity classifyIntensity(double intensityValue)
     {
-        double clampedIntensity = Math.clamp(intensity, STORM_CELL_MIN_INTENSITY, STORM_CELL_MAX_INTENSITY);
-        for (StormIntensityEnum stormIntensity : StormIntensityEnum.values())
+        double clampedIntensity = Math.clamp(intensityValue, STORM_CELL_MIN_INTENSITY, STORM_CELL_MAX_INTENSITY);
+        for (Storm.Intensity intensity : Storm.Intensity.values())
         {
-            if (stormIntensity.containsIntensity(clampedIntensity))
+            if (intensity.hasIntensity(clampedIntensity))
             {
-                return stormIntensity;
+                return intensity;
             }
         }
-        return StormIntensityEnum.DOWNPOUR;
+        return Storm.Intensity.DOWNPOUR;
     }
 
     public static double fuseIntensities(double... intensities)
@@ -77,46 +80,44 @@ public final class StormMath
         return Math.clamp(maxIntensity, STORM_CELL_MIN_INTENSITY, STORM_CELL_MAX_INTENSITY);
     }
 
-    public static void moveStormCell(StormCell stormCell, long deltaTicks)
+    public static void move(Storm storm,
+                            long deltaTicks)
     {
-        double stormPositionX = stormCell.getPositionX();
-        double stormPositionZ = stormCell.getPositionZ();
+        double stormPositionX = storm.posX();
+        double stormPositionZ = storm.posZ();
 
-        double stormVelocityX = stormCell.getVelocityX();
-        double stormVelocityZ = stormCell.getVelocityZ();
+        double stormVelocityX = storm.velX();
+        double stormVelocityZ = storm.velZ();
 
-        stormCell.setPositionX(stormPositionX + stormVelocityX * deltaTicks);
-        stormCell.setPositionZ(stormPositionZ + stormVelocityZ * deltaTicks);
+        storm.setPosX(stormPositionX + stormVelocityX * deltaTicks);
+        storm.setPosZ(stormPositionZ + stormVelocityZ * deltaTicks);
     }
 
-    public static void decayStormCell(StormCell stormCell, boolean isOverMountain, long deltaTicks)
+    public static void decay(Storm storm,
+                             boolean isOverMountain,
+                             long deltaTicks)
     {
-        double toDecay = isOverMountain ? stormCell.getType().getMountainDecayMultiplier() : 0.25D;
-        double lastIntensity = stormCell.getIntensity();
+        double toDecay = isOverMountain ? storm.type().mountainDecayMultiplier() : 0.25D;
+        double lastIntensity = storm.intensity();
 
         toDecay *= STORM_CELL_DECAY_RATE;
 
-        double change = Math.clamp(
-                lastIntensity - toDecay * deltaTicks,
+        double change = Math.clamp(lastIntensity - toDecay * deltaTicks,
                 STORM_CELL_MIN_INTENSITY,
                 STORM_CELL_MAX_INTENSITY);
 
         if (change <= 0D)
         {
-            stormCell.setDissipated(true);
+            storm.setDissipated(true);
         }
 
-        stormCell.setIntensity(change);
+        storm.setIntensity(change);
     }
 
-    public static double computeDistance(double x1, double z1, double x2, double z2)
+    public static double radialFalloff(double dist,
+                                       Storm storm)
     {
-        return Math.hypot(x1 - x2, z1 - z2);
-    }
-
-    public static double computeRadialFalloff(double distance, StormCell stormCell)
-    {
-        double radius = stormCell.getRadius();
+        double radius = storm.radius();
 
         if (radius <= 0D)
         {
@@ -124,7 +125,7 @@ public final class StormMath
         }
 
         // ratio computation can be swapped in the future.
-        double ratio = distance / radius;
+        double ratio = dist / radius;
 
         if (ratio >= 1D)
         {
@@ -134,19 +135,19 @@ public final class StormMath
         return Math.clamp(1D - ratio, STORM_CELL_MIN_INTENSITY, STORM_CELL_MAX_INTENSITY);
     }
 
-    public static float computeThunderLevel(float currentIntensity)
+    public static float thunderLevel(float currentIntensity)
     {
-        float threshold = (float) StormIntensityEnum.DOWNPOUR.getMinIntensity();
+        float threshold = (float) Storm.Intensity.DOWNPOUR.minIntensity();
         float thunderLevel = (currentIntensity - threshold) / ((float) STORM_CELL_MAX_INTENSITY - threshold);
 
         return Math.clamp(thunderLevel, (float) STORM_CELL_MIN_INTENSITY, (float) STORM_CELL_MAX_INTENSITY);
     }
 
-    public static StormTypeEnum getStormTypeByName(String name)
+    public static Storm.Type typeByName(String name)
     {
-        for (StormTypeEnum type : StormTypeEnum.values())
+        for (Storm.Type type : Storm.Type.values())
         {
-            if (name.equalsIgnoreCase(type.getName()))
+            if (name.equalsIgnoreCase(type.casedName()))
             {
                 return type;
             }
@@ -154,11 +155,11 @@ public final class StormMath
         throw new IllegalArgumentException("The name " + name + " does not correspond to any Storm Type!");
     }
 
-    public static StormIntensityEnum getStormIntensityByName(String name)
+    public static Storm.Intensity intensityByName(String name)
     {
-        for (StormIntensityEnum intensity : StormIntensityEnum.values())
+        for (Storm.Intensity intensity : Storm.Intensity.values())
         {
-            if (name.equalsIgnoreCase(intensity.getName()))
+            if (name.equalsIgnoreCase(intensity.casedName()))
             {
                 return intensity;
             }

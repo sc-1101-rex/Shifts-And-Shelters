@@ -1,24 +1,17 @@
 package data.sc1101rex.shiftsandshelters.command.storm.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
 import data.sc1101rex.shiftsandshelters.command.storm.argument.StormIntensityArgument;
 import data.sc1101rex.shiftsandshelters.command.storm.argument.StormTypeArgument;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
-import data.sc1101rex.shiftsandshelters.world.storm.StormCell;
-import data.sc1101rex.shiftsandshelters.world.storm.StormIntensityEnum;
-import data.sc1101rex.shiftsandshelters.world.storm.StormTypeEnum;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.Storm;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
-
-import java.util.Arrays;
-import java.util.Locale;
 
 public class StormDebugSpawnCommand
 {
@@ -42,20 +35,20 @@ public class StormDebugSpawnCommand
     }
 
     private static int spawnStormCell(final ServerPlayer player,
-                                      final StormTypeEnum type,
-                                      final StormIntensityEnum intensity)
+                                      final Storm.Type type,
+                                      final Storm.Intensity intensity)
     {
-        StormCell toSpawn = new StormCell.Builder()
+        Storm toSpawn = new Storm.Builder()
                 .type(type)
                 .intensity(intensity)
-                .position(player.getX(), player.getZ())
-                .velocity(0.01D, 0.01D)
+                .pos(player.getX(), player.getZ())
+                .vel(0.01D, 0.01D)
                 .build();
 
-        WorldStormManager.addStormCell(toSpawn);
+        StormManager.add(toSpawn);
         player.sendSystemMessage(SystemMessageFormatting.debugStormMsg("New Storm Cell",
-                "Spawned a new storm cell of type " + type.getName()
-                        + " and intensity " + intensity.getName() + "!"));
+                "Spawned a new storm cell of type " + type.casedName()
+                        + " and intensity " + intensity.casedName() + "!"));
         return 1;
     }
 }

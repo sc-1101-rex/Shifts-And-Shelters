@@ -1,18 +1,25 @@
 package data.sc1101rex.shiftsandshelters.command.season;
 
 import com.mojang.brigadier.CommandDispatcher;
-import data.sc1101rex.shiftsandshelters.world.season.SeasonEnum;
+import data.sc1101rex.shiftsandshelters.math.humidity.HumidityMath;
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.world.season.SeasonPhaseEnum;
-import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
+import data.sc1101rex.shiftsandshelters.math.temperature.TemperatureMath;
+import data.sc1101rex.shiftsandshelters.world.season.Season;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
 import data.sc1101rex.shiftsandshelters.util.SeasonInfoDisplay;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
+import data.sc1101rex.shiftsandshelters.world.temperature.TemperatureManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.clock.WorldClock;
+import net.minecraft.world.clock.WorldClocks;
 
 public class SeasonCommand
 {
@@ -26,7 +33,7 @@ public class SeasonCommand
         dispatcher.register(Commands.literal("season")
                 .then(Commands.literal("get")
                         .executes(c ->
-                                getCurrentSeason(c.getSource().getPlayerOrException())))
+                                currentSeason(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("toggle")
                         .then(Commands.literal("info")
                                 .executes(c ->
@@ -37,44 +44,56 @@ public class SeasonCommand
                         .requires(Commands.hasPermission(COMMAND_PERMISSION))
                         .then(Commands.literal("phase")
                                 .executes(c ->
-                                        advanceSeasonPhase(c.getSource().getPlayerOrException())))
+                                        advanceSeasonPhase(c.getSource().getPlayerOrException(),
+                                                c.getSource().getServer())))
                         .then(Commands.literal("season")
                                 .executes(c ->
-                                        advanceSeason(c.getSource().getPlayerOrException())))));
+                                        advanceSeason(c.getSource().getPlayerOrException(),
+                                                c.getSource().getServer())))));
     }
 
-    private static int getCurrentSeason(final ServerPlayer player)
+    private static int currentSeason(final ServerPlayer player)
     {
-        SeasonEnum currentSeason = SeasonMath.getCurrentSeason();
-        SeasonPhaseEnum currentSeasonPhase = SeasonMath.getCurrentSeasonPhase();
+        Season currentSeason = SeasonManager.currentSeason();
+        Season.Phase currentSeasonPhase = SeasonManager.currentPhase();
 
         player.sendSystemMessage(SystemMessageFormatting.prettyMsg("Current Season",
-                currentSeasonPhase.getName() + " " + currentSeason.getName()));
+                currentSeasonPhase.casedName() + " " + currentSeason.casedName()));
 
         return 1;
     }
 
-    private static int advanceSeasonPhase(final ServerPlayer player)
+    private static int advanceSeasonPhase(final ServerPlayer player,
+                                          final MinecraftServer server)
     {
-        WorldSeasonManager.moveYearProgress(SeasonMath.SEASON_PHASE_LENGTH);
+        Holder<WorldClock> overworldClock = server.registryAccess()
+                .lookupOrThrow(Registries.WORLD_CLOCK)
+                .getOrThrow(WorldClocks.OVERWORLD);
+        server.clockManager().addTicks(overworldClock,
+                (int) SeasonMath.yearToTicks(SeasonManager.SEASON_PHASE_LENGTH));
 
-        SeasonEnum currentSeason = SeasonMath.getCurrentSeason();
-        SeasonPhaseEnum currentSeasonPhase = SeasonMath.getCurrentSeasonPhase();
+        Season currentSeason = SeasonManager.currentSeason();
+        Season.Phase currentSeasonPhase = SeasonManager.currentPhase();
 
         player.sendSystemMessage(SystemMessageFormatting.prettyMsg("Season is now",
-                currentSeasonPhase.getName() + " " + currentSeason.getName()));
+                currentSeasonPhase.casedName() + " " + currentSeason.casedName()));
         return 1;
     }
 
-    private static int advanceSeason(final ServerPlayer player)
+    private static int advanceSeason(final ServerPlayer player,
+                                     final MinecraftServer server)
     {
-        WorldSeasonManager.moveYearProgress(SeasonMath.SEASON_LENGTH);
+        Holder<WorldClock> overworldClock = server.registryAccess()
+                .lookupOrThrow(Registries.WORLD_CLOCK)
+                .getOrThrow(WorldClocks.OVERWORLD);
+        server.clockManager().addTicks(overworldClock,
+                (int) SeasonMath.yearToTicks(SeasonManager.SEASON_LENGTH));
 
-        SeasonEnum currentSeason = SeasonMath.getCurrentSeason();
-        SeasonPhaseEnum currentSeasonPhase = SeasonMath.getCurrentSeasonPhase();
+        Season currentSeason = SeasonManager.currentSeason();
+        Season.Phase currentSeasonPhase = SeasonManager.currentPhase();
 
         player.sendSystemMessage(SystemMessageFormatting.prettyMsg("Season is now",
-                currentSeasonPhase.getName() + " " + currentSeason.getName()));
+                currentSeasonPhase.casedName() + " " + currentSeason.casedName()));
         return 1;
     }
 
@@ -85,14 +104,13 @@ public class SeasonCommand
         String status = toggled ? "On" : "Off";
         if (toggled)
         {
-            double temperature = SeasonMath.computeTemperatureAtPlayer(player);
-            double humidity = SeasonMath.computeHumidityAtPlayer(player);
+            double temperature = TemperatureManager.tempInCAtPlayer(player);
+            double humidity = HumidityMath.seasonalHumidityAtPlayer(player);
 
-            SeasonEnum currentSeason = SeasonMath.getCurrentSeason();
-            SeasonPhaseEnum currentSeasonPhase = SeasonMath.getCurrentSeasonPhase();
+            Season currentSeason = SeasonManager.currentSeason();
+            Season.Phase currentSeasonPhase = SeasonManager.currentPhase();
 
-            player.sendOverlayMessage(SystemMessageFormatting.seasonInfoOverlay(
-                    temperature,
+            player.sendOverlayMessage(SystemMessageFormatting.seasonInfoOverlay(temperature,
                     humidity,
                     currentSeasonPhase,
                     currentSeason

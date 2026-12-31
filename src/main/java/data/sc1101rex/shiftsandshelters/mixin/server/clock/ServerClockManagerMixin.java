@@ -1,8 +1,8 @@
 package data.sc1101rex.shiftsandshelters.mixin.server.clock;
 
 import data.sc1101rex.shiftsandshelters.math.season.SeasonMath;
-import data.sc1101rex.shiftsandshelters.world.season.WorldSeasonManager;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.season.SeasonManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
@@ -63,8 +63,8 @@ public abstract class ServerClockManagerMixin
 
     @Inject(method = "modifyClock", at = @At("RETURN"))
     private void modifyClockReturnMixin(Holder<WorldClock> clock,
-                                      Consumer<? super ServerClockManager.ServerClockInstance> action,
-                                      CallbackInfo info)
+                                        Consumer<? super ServerClockManager.ServerClockInstance> action,
+                                        CallbackInfo info)
     {
         if (this.shiftsandshelters$isNotOverworldClock(clock))
         {
@@ -104,10 +104,10 @@ public abstract class ServerClockManagerMixin
         long nowTick = this.getInstance(this.shiftsandshelters$overworldClock).totalTicks();
         long delta = this.shiftsandshelters$computeDelta(nowTick);
 
-        if (delta > 0L)
+        if (delta != 0L)
         {
-            WorldSeasonManager.moveYearProgress(SeasonMath.normalizeTicksToYear(delta));
-            WorldStormManager.updateStormCells(this.server.overworld(), delta);
+            SeasonManager.move(SeasonMath.ticksToYear(delta));
+            StormManager.update(this.server.overworld(), delta);
         }
     }
 

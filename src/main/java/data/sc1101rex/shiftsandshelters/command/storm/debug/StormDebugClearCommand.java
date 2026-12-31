@@ -2,7 +2,7 @@ package data.sc1101rex.shiftsandshelters.command.storm.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -29,10 +29,11 @@ public class StormDebugClearCommand
                                                 c.getSource().getLevel()))));
     }
 
-    private static int clearActiveStormCells(final ServerPlayer player, final ServerLevel serverLevel)
+    private static int clearActiveStormCells(final ServerPlayer player,
+                                             final ServerLevel serverLevel)
     {
-        WorldStormManager.wipeStormCells();
-        WorldStormManager.updateStormOnClient(serverLevel);
+        StormManager.wipe();
+        StormManager.updateClient(serverLevel);
         player.sendSystemMessage(SystemMessageFormatting.debugStormMsg("Clear Active Storm Cells",
                 "All active storm cells are no more!"));
         return 1;

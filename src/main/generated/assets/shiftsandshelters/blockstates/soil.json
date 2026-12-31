@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "wet=false": {
+      "model": "shiftsandshelters:block/soil_dry"
+    },
+    "wet=true": {
+      "model": "shiftsandshelters:block/soil_wet"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 package data.sc1101rex.shiftsandshelters.mixin.server.level;
 
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,14 +14,14 @@ public abstract class ServerLevelMixin
     @Inject(method = "advanceWeatherCycle", at = @At("HEAD"), cancellable = true)
     private void advanceWeatherCycleMixin(CallbackInfo ci)
     {
-        ServerLevel serverLevel = (ServerLevel) (Object) this;
-        if (serverLevel.dimension() != Level.OVERWORLD)
+        ServerLevel level = (ServerLevel) (Object) this;
+        if (level.dimension() != Level.OVERWORLD)
         {
             return;
         }
 
-        WorldStormManager.spawnStormCell(serverLevel);
-        WorldStormManager.updateStormOnClient(serverLevel);
+        StormManager.seasonalSpawn(level);
+        StormManager.updateClient(level);
         ci.cancel();
     }
 }

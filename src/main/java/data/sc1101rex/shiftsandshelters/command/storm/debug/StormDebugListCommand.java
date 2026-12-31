@@ -2,9 +2,8 @@ package data.sc1101rex.shiftsandshelters.command.storm.debug;
 
 import com.mojang.brigadier.CommandDispatcher;
 import data.sc1101rex.shiftsandshelters.util.SystemMessageFormatting;
-import data.sc1101rex.shiftsandshelters.world.storm.StormCell;
-import data.sc1101rex.shiftsandshelters.world.storm.StormTypeEnum;
-import data.sc1101rex.shiftsandshelters.world.storm.WorldStormManager;
+import data.sc1101rex.shiftsandshelters.world.storm.Storm;
+import data.sc1101rex.shiftsandshelters.world.storm.StormManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -33,29 +32,29 @@ public class StormDebugListCommand
 
     private static int listActiveStormCells(final ServerPlayer player)
     {
-        List<StormCell> activeStormCells = WorldStormManager.getActiveStormCells();
+        List<Storm> activeStorms = StormManager.activeStormCells();
         player.sendSystemMessage(SystemMessageFormatting.debugStormMsg("Active Storm Cells",
-                String.valueOf(activeStormCells.size())));
+                String.valueOf(activeStorms.size())));
 
-        for (int index = 0; index < activeStormCells.size(); index++)
+        for (int index = 0; index < activeStorms.size(); index++)
         {
-            StormCell stormCell = activeStormCells.get(index);
+            Storm storm = activeStorms.get(index);
 
             player.sendSystemMessage(SystemMessageFormatting.debugStormMsg("Storm",
                     "#" + String.valueOf(index + 1)));
 
             player.sendSystemMessage(SystemMessageFormatting.displayStormCell("Type",
-                    stormCell.getType().getName()));
+                    storm.type().casedName()));
             player.sendSystemMessage(SystemMessageFormatting.displayStormCell("Intensity",
-                    String.format("%.3f", stormCell.getIntensity())));
+                    String.format("%.3f", storm.intensity())));
             player.sendSystemMessage(SystemMessageFormatting.displayStormCell("Radius",
-                    String.format("%.3f", stormCell.getRadius())));
+                    String.format("%.3f", storm.radius())));
             player.sendSystemMessage(SystemMessageFormatting.displayStormCell("Position",
-                    "X: " + String.format("%.3f", stormCell.getPositionX())
-                            + ", Z: " + String.format("%.3f", stormCell.getPositionZ())));
+                    "X: " + String.format("%.3f", storm.posX())
+                            + ", Z: " + String.format("%.3f", storm.posZ())));
             player.sendSystemMessage(SystemMessageFormatting.displayStormCell("Velocity",
-                    "X: " + String.format("%.3f", stormCell.getVelocityX())
-                            + ", Z: " + String.format("%.3f", stormCell.getVelocityZ())));
+                    "X: " + String.format("%.3f", storm.velX())
+                            + ", Z: " + String.format("%.3f", storm.velZ())));
         }
 
         return 1;
