@@ -13,29 +13,32 @@ public class AtmosFog
 {
     private final Predicate<Context> condition;
     private final ToDoubleFunction<Context> intensityCurve;
+    private final ToDoubleFunction<Context> multiplier;
     private final double translucentDist;
     private final double opaqueDist;
 
     public AtmosFog(Predicate<Context> condition,
                     ToDoubleFunction<Context> intensityCurve,
+                    ToDoubleFunction<Context> multiplier,
                     double translucentDist,
                     double opaqueDist)
     {
         this.condition = condition;
         this.intensityCurve = intensityCurve;
+        this.multiplier = multiplier;
         this.translucentDist = translucentDist;
         this.opaqueDist = opaqueDist;
     }
 
-    public float fogIntensity(Context payload)
+    public float fogIntensity(Context context)
     {
         // Don't add any intensity if condition did not pass
-        if (!condition.test(payload))
+        if (!condition.test(context))
         {
             return 0.0F;
         }
 
-        return Math.clamp((float) this.intensityCurve.applyAsDouble(payload),
+        return Math.clamp((float) (this.intensityCurve.applyAsDouble(context) * this.multiplier.applyAsDouble(context)),
                 0.0F,
                 1.0F);
     }
@@ -52,8 +55,9 @@ public class AtmosFog
 
     public static class Builder
     {
-        private Predicate<Context> condition = payload -> true;
-        private ToDoubleFunction<Context> intensityCurve = payload -> 0.0D;
+        private Predicate<Context> condition = context -> true;
+        private ToDoubleFunction<Context> intensityCurve = context -> 0.0D;
+        private ToDoubleFunction<Context> multiplier = context -> 1.0D;
         private double translucentDist = 0.0D;
         private double opaqueDist = 100.0D;
 
@@ -96,10 +100,20 @@ public class AtmosFog
             return this;
         }
 
+        public Builder multiplier(ToDoubleFunction<Context> multiplier)
+        {
+            ToDoubleFunction<Context> prev = this.multiplier;
+            this.multiplier = context ->
+                    prev.applyAsDouble(context) * multiplier.applyAsDouble(context);
+
+            return this;
+        }
+
         public AtmosFog build()
         {
             AtmosFog toBuild = new AtmosFog(this.condition,
                     this.intensityCurve,
+                    this.multiplier,
                     this.translucentDist,
                     this.opaqueDist);
             AtmosFogManager.addAtmosFog(toBuild);
