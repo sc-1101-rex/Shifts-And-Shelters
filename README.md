@@ -35,39 +35,34 @@
   - **Spring Afternoon Convective Showers (`StormManager` & `Storm.Type.SHOWER`):** Added `Storm.Type.SHOWER` (`250.0D`–`400.0D` block radius, `3.5D` mountain decay multiplier), implemented `StormManager.seasonalSpawn(ServerLevel)` (`Season.SPRING`, `6000L`–`12000L` Overworld clock ticks, quantized `600L` interval snapping `6000L` → `1200L`), and synced `/season advance` through `ServerClockManager`.
 - **[Milestone 9] Season Specifics: Spring (Client-Sided):**
   - **Morning Mist (`AtmosphericFogEnvironmentMixin`):** Humidity-driven misty fog at early morning sunrise during `Early Spring`, fading smoothly to zero as `Early Spring` progresses.
-  - **Soil Block Textures:** Connected textures for dry and wet `Soil` blocks (`soil_dry` / `soil_wet`, may continue evolving across later milestones).
-  - **Stepping on Soakables:** Water/mud-like stepping sounds (`SoundType.MUD` / splash audio) when walking on wet `Soakable` blocks, `Grass Block`, and `Mud Block`, plus puddle-like splash footprints on `Grass Block` and `Mud Block` during active storms.
-  - **Spring Colour Tinting:** Vegetation (grass, foliage, birch, and tintable leaves) shifts into fresh Spring greens (`Biome` + `FoliageColor` Mixin with once-per-day `levelRenderer.allChanged()` refresh). *(Note: Non-tinted leaves such as Poplar & Cherry use their tintable versions or vanilla foliage-colored leaves temporarily until Milestone 11.)*
+  - **Seasonal & Environmental Tinting Engine (`Tint`, `TintSequence`, `TintManager`, `ModTints`):** Built an OCP-compliant, thread-safe tinting pipeline hooked into `BiomeColoursMixin` (`FOLIAGE_COLOUR_RESOLVER` & `GRASS_COLOUR_RESOLVER`) with independent `TREE_TINT` and `GRASS_TINT` sequences, year-wrap interpolation, `BlockColourRegistry` registration for `Blocks.BIRCH_LEAVES`, and seamless once-per-day / season-change section refreshes via `ClientLevel#clearTintCaches` + `LevelExtractor#setSectionRangeDirty`. *(Note: Non-tinted leaves such as Poplar & Cherry temporarily untouched until Milestone 11.)*
+  - **Stepping on Soakables (`EntityMixin` & `RippleParticle`):** Hooked `Entity#playStepSound` so entities stepping on `#soakable` blocks (`Grass Block`, `Mud Block`, `Soil`, etc.) during rain (`isRainingAt(pos.above())`) trigger puddle splash audio (`SoundEvents.GENERIC_SPLASH`), water bubbles/splashes, and a custom flat-on-ground expanding `RippleParticle` (`SingleQuadParticle` registered via `ParticleProviderRegistry`).
 
----
 
 ## Prospective Future Milestones (Milestone 10+)
 
-### v0.3.0 — Season Specifics: Spring (Wrap-Up: Milestone 10)
-- **[Milestone 10] Housekeeping & Architecture Refactor Pass (Every 10th Milestone):**
-  - Finish splitting `TemperatureMath` and `HumidityMath` cleanly out of `SeasonMath` (keeping `SeasonMath` strictly for calendar/orbital/latitude math).
-  - Migrate remaining manual tag JSONs (`potential_ecosystem`, `meltable_snow`, `dryable`, `soakable`) into DataGen (`ModBlockTagProvider`).
-  - Sweep magic numbers into named constants (`TICKS_PER_DAY`, `SPRING_SHOWER_START_TICK`, `SPRING_SHOWER_END_TICK`, `SPAWN_STEP_TICKS`, etc.), apply consistent `final` modifier conventions, and prune unused helper overloads.
-  - Expand `COOLING_BLOCKS` tag (water, snow, ice) and hook biome/elevation offsets + `LightLayer.BLOCK` radiative heat into `WorldTemperatureManager`.
-
-### v0.3.1 — Thermal/Weather Fixes & Dynamic Leaf Swapping/Regrowth (Milestone 11)
-- **[Milestone 11] Patch Release — Bug Fixes & System Refinements:**
+### v0.3.0 — Housekeeping
+- **[Milestone 10] Housekeeping & Architecture Refactor Pass (Strictly Housekeeping — Every 10th Milestone):**
+  
+### v0.3.1 — Season Specifics: Spring, Continued (Milestone 11)
+- **[Milestone 11] Season Specifics: Spring, Continued (Unified Client & Server):**
   - **Bug Fix — Thawing-Only Gate:** Restrict `springThaw` cooling to actual snow/ice melt rather than rain-soaked soil (`dry soil → wet soil`).
   - **Bug Fix — Storm Radius & Speed Multipliers:** Re-add `stormRadiusMultiplier` and `stormSpeedMultiplier` into the parameterized `StormManager.spawn(...)` pipeline.
   - **Bug Fix — Snowmelt Chunk-Border Feathering:** Smooth out sharp simulation-distance chunk borders when snow melts (player-distance probability fade / chunk-load catch-up).
-  - **Feature — Diurnal (Day/Night) Temperature Fluctuations:** Add sinusoidal day/night temperature swing across the `24,000`-tick day cycle in `TemperatureMath`.
+  - **Removed Feature — `Soil` Block:** Remove `Soil` block completely from the mod.
+  - **Feature — Diurnal (Day/Night) Temperature Fluctuations & Thermal Sources:** Add sinusoidal day/night temperature swing across the `24,000`-tick day cycle in `TemperatureMath`, expand `COOLING_BLOCKS` tag (water, snow, ice), and hook biome/elevation offsets + `LightLayer.BLOCK` radiative heat into `WorldTemperatureManager`.
   - **Feature — Storm Evaporative Cooling:** Apply a slight temperature drop inside active `StormCell`s on `WorldTemperatureManager.tempInCAt`.
   - **Feature — Seasonal Leaf Swapping & Spring Foliage Regrowth:**
     - Swap `Poplar` leaves to their tintable versions outside Autumn, and swap `Cherry Blossoms` to their tintable green/autumn versions outside Cherry Blossom Season (**first week of Late Spring**, days 15–21) while dropping vanilla items on Silk Touch.
     - Upright trees (`BlockTags.LOGS`, excluding fallen logs) that previously lost their leaves gradually regrow them in Spring once temperatures warm up.
-
+  - **Feature - Colour **
 ### v0.4.0 — Summer: Heatwaves, Convective Storms & Droughts (Milestones 12–13)
 - **[Milestone 12–13] Summer Mechanics & Atmosphere:**
   - High Summer temperatures, faster soil drying, arid drought spells, heat/hydration exhaustion without shade/water, deep-green Summer foliage, and slow-moving localized convective downpours.
 
 ### v0.5.0 — Autumn: Harvest, Foliage Shift, Leaf Shedding & Early Frost (Milestones 14–15)
 - **[Milestone 14–15] Autumn Mechanics & Atmosphere:**
-  - Progressive `EARLY` → `LATE` Autumn foliage/grass color transitions (golds, oranges, reds), pre-winter harvest window, brisk gusts, and early morning frost near `0°C`.
+  - Progressive `EARLY` → `LATE` Autumn foliage/grass colour transitions (golds, oranges, reds), pre-winter harvest window, brisk gusts, and early morning frost near `0°C`.
   - **Deciduous Leaf Cold Tolerance:** Tiered `BlockTags` (`cold_hardy_leaves`, `temperate_leaves`, `warm_leaves`, `tropical_leaves` with `temperate` default for modded `BlockTags.LEAVES`) causing non-hardy leaves to shed when `tempInCAt` drops below species survival thresholds in Autumn/Winter.
 
 ### v0.6.0 — Winter: Snowfall, Freezing & Hibernation (Milestones 16–17)
