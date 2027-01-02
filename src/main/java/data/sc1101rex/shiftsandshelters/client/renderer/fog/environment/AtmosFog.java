@@ -17,7 +17,7 @@ public class AtmosFog
     private final double translucentDist;
     private final double opaqueDist;
 
-    public AtmosFog(Predicate<Context> condition,
+    private AtmosFog(Predicate<Context> condition,
                     ToDoubleFunction<Context> intensityCurve,
                     ToDoubleFunction<Context> multiplier,
                     double translucentDist,

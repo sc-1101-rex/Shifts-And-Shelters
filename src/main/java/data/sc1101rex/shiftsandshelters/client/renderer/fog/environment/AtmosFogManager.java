@@ -11,12 +11,12 @@ import java.util.List;
 
 public final class AtmosFogManager
 {
+    private static final List<AtmosFog> ATMOS_FOGS = new ArrayList<>();
+
     private AtmosFogManager()
     {
         throw new UnsupportedOperationException("You may not instantiate AtmosphericFogManager as an object!");
     }
-
-    private static final List<AtmosFog> ATMOS_FOGS = new ArrayList<>();
 
     public static void applyAtmosFogs(FogData fog,
                                       Camera camera,
