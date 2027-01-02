@@ -10,7 +10,7 @@ public class HumidityMath
     private static final double HUMIDITY_SWING_SCALAR = 0.25D;
 
     private static final double MIN_HUMIDITY_PERCENT = 0.0D;
-    private static final double MAX_HUMIDITY_PERCENT = 95.0D;
+    private static final double MAX_HUMIDITY_PERCENT = 100.0D;
 
     private HumidityMath()
     {

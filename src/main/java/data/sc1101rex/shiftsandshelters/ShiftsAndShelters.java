@@ -2,6 +2,7 @@ package data.sc1101rex.shiftsandshelters;
 
 import data.sc1101rex.shiftsandshelters.block.ModBlocks;
 import data.sc1101rex.shiftsandshelters.block.tag.ModBlockTags;
+import data.sc1101rex.shiftsandshelters.client.particle.ModParticles;
 import data.sc1101rex.shiftsandshelters.util.ModRegistries;
 import net.fabricmc.api.ModInitializer;
 
@@ -20,6 +21,8 @@ public class ShiftsAndShelters implements ModInitializer
 	{
 		ModBlocks.registerBlocks();
 		ModBlockTags.registerBlockTags();
+
+		ModParticles.registerParticleType();
 
 		ModRegistries.registerModUtils();
 	}

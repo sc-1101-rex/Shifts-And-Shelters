@@ -1,7 +1,10 @@
 package data.sc1101rex.shiftsandshelters.world.season;
 
+import data.sc1101rex.shiftsandshelters.client.renderer.Tint;
+
 public enum Season
 {
+    // .base(0xAARRGGBB)
     SPRING("Spring",
             6000L,
             1200L,
@@ -56,6 +59,7 @@ public enum Season
            double stormIntensityBoost)
     {
         this.casedName = casedName;
+
         this.minStormSpawnInterval = minStormSpawnInterval;
         this.maxStormSpawnInterval = maxStormSpawnInterval;
         this.maxSimultaneousStorms = maxSimultaneousStorms;
