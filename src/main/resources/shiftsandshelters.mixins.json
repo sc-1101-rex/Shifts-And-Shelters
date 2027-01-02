@@ -6,6 +6,7 @@
     "server.MinecraftServerMixin",
     "server.clock.ServerClockManagerMixin",
     "server.level.ServerLevelMixin",
+    "world.entity.EntityMixin",
     "world.level.LevelMixin",
     "world.level.block.SnowLayerBlockMixin",
     "world.level.block.state.BlockBehaviourMixin"
